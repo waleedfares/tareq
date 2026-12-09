@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Days in Basel</title>
+<meta name="claude:search" content="An interactive classroom presentation website about the First Zionist Congress in Basel, 1897, built like a museum exhibit. Viewers turn a 3D scale model of the congress hall, open exhibit cards, reveal hidden words in a diary, hear quotes read aloud and play a two-team quiz. A dark, lamp-lit model above white and crimson exhibit rooms, with a presenter mode, ten-minute timer and speaker notes. Similar to a keynote deck or a museum microsite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Caveat:wght@500;700&family=Libre+Franklin:wght@400;500;600;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=UnifrakturMaguntia&display=swap">
+<style>
+/* VOICE   occasion: a museum exhibit a student presents to the class; serious and atmospheric, with moments of play
+   IDEA    an exhibition room about one event: a lit scale model in the middle, period objects with museum labels around it
+   PICTURE the 3D scale model of the Stadtcasino concert hall: ~200 delegates, chandeliers, clickable labels
+   COLOUR  white or warm-black walls, ink, tatreez crimson as the accent, olive for Palestine's land; paper for period objects
+   TYPE    Old Standard TT (1890s book face) + Libre Franklin; Fraktur for German originals, Caveat for the diary hand
+   LAYOUT  laptop: model full-bleed with a placard in its corner, then one-screen exhibit rooms; phone: title, model, controls, rooms stacked */
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f3efe9;--card:#ffffff;--ink:#171412;--muted:#5d5751;--line:#e2dbd1;--red:#b3122e;--redband:#7a0f22;--olive:#56671f;--sand:#b4842b;--slate:#3d5f80;--inkband:#161210;--paper:#f3e9d4;--paperink:#2b2119;--paperred:#9c1028;--stage:#0f0c0a;--display:"Old Standard TT","Iowan Old Style","Times New Roman",serif;--text:"Libre Franklin","Segoe UI",system-ui,-apple-system,sans-serif;--frak:"UnifrakturMaguntia","Old English Text MT",serif;--hand:"Caveat","Segoe Print","Comic Sans MS",cursive;--arab:"Amiri","Traditional Arabic","Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#110f0e;--bg2:#1a1715;--card:#1d1a17;--ink:#f1ece5;--muted:#b2a99f;--line:#312b27;--red:#ff5d73;--redband:#5d0b19;--olive:#a8bd5b;--sand:#e1b660;--slate:#8fb5da;--inkband:#221c18}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#110f0e;--bg2:#1a1715;--card:#1d1a17;--ink:#f1ece5;--muted:#b2a99f;--line:#312b27;--red:#ff5d73;--redband:#5d0b19;--olive:#a8bd5b;--sand:#e1b660;--slate:#8fb5da;--inkband:#221c18}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.6rem,5.6vw,4.6rem)}
+h2{font-size:clamp(2rem,3.9vw,3.1rem)}
+h3{font-size:1.3rem;line-height:1.2}
+p{margin:0 0 .9em}
+img,svg{max-width:100%}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:.5em 1.1em;border-radius:999px;border:1.5px solid currentColor;background:transparent;cursor:pointer;font-weight:600;font-size:.9375rem;line-height:1.2;text-decoration:none}
+.btn:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.small{font-size:.875rem;padding:.4em .95em}
+.btn.on,.listen.on{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ico{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.f{fill:currentColor;stroke:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.sec{padding:clamp(56px,8vw,104px) max(5vw,16px);position:relative}
+.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:0 auto}
+.grid2{display:grid;gap:clamp(28px,4.5vw,60px);grid-template-columns:minmax(0,1fr);align-items:start}
+.lead{font-size:clamp(1.1rem,1.6vw,1.28rem);line-height:1.5;color:var(--muted);max-width:62ch;margin:.7em 0 1.5em}
+.src{font-size:.8125rem;color:var(--muted);margin:.6em 0 0}
+.sub{margin-bottom:12px}
+.ask{border:1.5px dashed var(--red);border-radius:8px;padding:12px 16px;margin-top:22px;font-size:1.05rem;max-width:56ch}
+.ask b{color:var(--red)}
+.panel{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,26px)}
+.frak{font-family:var(--frak);font-weight:400}
+.ar{font-family:var(--arab);font-size:1.15em}
+.boot{min-height:100vh;display:grid;place-content:center;gap:12px;padding:24px;background:#0f0c0a;color:#f4eee5;text-align:center}
+.boot p{margin:0;color:#cbbfb1}
+.oops{padding:24px;border:1px dashed var(--red);border-radius:8px;margin:24px max(5vw,16px)}
+/* top nav */
+.top{background:var(--bg);border-bottom:1px solid var(--line);z-index:30}
+.top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:6px max(5vw,16px)}
+.brand{font:700 1.15rem var(--display);text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{flex:none;padding:10px 10px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500}
+.top nav a.on{color:var(--ink);background:var(--bg2)}
+/* hero + model */
+.hero{position:relative;background:var(--stage);color:#f4eee5;padding:0}
+.fig3d{position:relative;height:min(90vh,880px);min-height:440px;overflow:hidden;background:radial-gradient(ellipse at 60% 45%,#2a1d14 0%,#0f0c0a 70%)}
+.fig3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.placard{position:absolute;z-index:4;left:max(4vw,16px);bottom:max(3.5vw,16px);width:min(560px,calc(100% - 32px));background:var(--bg);color:var(--ink);padding:clamp(20px,2.6vw,32px);border-radius:8px;box-shadow:0 24px 60px -24px rgba(0,0,0,.75)}
+.placard h1{margin:0 0 .3em}
+.placard p{font-size:1.05rem}
+.model-ui{position:absolute;z-index:4;right:16px;bottom:16px;display:flex;gap:8px}
+.ui-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(15,12,10,.72);color:#fff;display:grid;place-items:center;cursor:pointer}
+.ui-btn.on{background:#f4eee5;color:#111}
+.model-label{position:absolute;z-index:3;left:16px;top:16px;margin:0;font-size:.8125rem;color:#ded4c7;background:rgba(15,12,10,.72);padding:7px 11px;border-radius:6px;max-width:calc(100% - 240px)}
+.tag{position:absolute;left:0;top:0;z-index:3;display:none;align-items:center;gap:8px;height:36px;margin:-18px 0 0 -17px;padding:0 13px 0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.42);background:rgba(17,13,11,.86);color:#fff;font:600 .8125rem/1 var(--text);cursor:pointer;white-space:nowrap;will-change:transform}
+.tag i{width:14px;height:14px;border-radius:50%;background:#ffd27a;box-shadow:0 0 0 5px rgba(255,210,122,.25);flex:none}
+.tag.red i{background:#ff4d63;box-shadow:0 0 0 5px rgba(255,77,99,.28)}
+.tag.flip{flex-direction:row-reverse;padding:0 10px 0 13px}
+.tag:hover,.tag:focus-visible{background:#fff;color:#111}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#ded4c7}
+/* diary */
+.diary{margin:0;background:var(--paper);color:var(--paperink);padding:clamp(24px,4vw,44px) clamp(22px,4vw,44px) clamp(20px,3vw,30px) clamp(44px,6vw,72px);border-radius:3px;position:relative;box-shadow:0 1px 0 rgba(0,0,0,.05),0 30px 60px -34px rgba(0,0,0,.55);transform:rotate(-.7deg)}
+.diary::before{content:"";position:absolute;top:0;bottom:0;left:clamp(28px,4vw,50px);width:1.5px;background:rgba(156,16,40,.45)}
+.diary p{font:500 clamp(1.45rem,2.4vw,1.95rem)/1.32 var(--hand);margin:0 0 .6em}
+.diary-date{display:block;font:700 1.3rem var(--hand);color:#7a6a58;margin-bottom:8px}
+.diary figcaption{font-size:.8125rem;color:#6d5f50;margin-top:8px}
+.blank{display:inline-block;vertical-align:middle;height:1.2em;border:0;border-radius:4px;background:repeating-linear-gradient(-45deg,#2b2119 0 6px,#43352a 6px 12px);cursor:pointer;color:#f3e9d4;font:700 .75em/1.2em var(--text);padding:0 .6em}
+.blank:hover{background:repeating-linear-gradient(-45deg,#7a0f22 0 6px,#9c1028 6px 12px)}
+mark.rev{background:none;color:var(--paperred);font-weight:700;border-bottom:2.5px solid currentColor;animation:pop .5s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+/* land */
+.units{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px 4px;margin:16px 0 18px}
+.person{width:100%;height:auto;display:block}
+.fig-h b{display:block;font:700 1.2rem/1.25 var(--display)}
+.fig-h span{color:var(--muted);font-size:.9375rem}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.legend li{display:grid;grid-template-columns:16px minmax(0,1fr) auto auto;gap:10px;align-items:baseline}
+.legend li.wide{grid-template-columns:16px minmax(0,1fr)}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block;transform:translateY(2px)}
+.legend i.hollow{border:2px solid var(--slate)}
+.legend b{font-variant-numeric:tabular-nums;text-align:right}
+.legend em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;min-width:3.6em;text-align:right}
+.note{margin:16px 0 0;font-size:.975rem}
+.europe h3{font-size:1.6rem;margin-bottom:.5em}
+.book-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;margin:10px 0 24px}
+.book-stage{perspective:1500px;width:min(290px,74vw);aspect-ratio:3/4;position:relative;cursor:pointer}
+.book{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(8deg);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.book.open{transform:rotateY(-4deg) rotateX(3deg) translateX(14%)}
+.book-block{position:absolute;inset:3px 3px 3px 0;background:#f7f0e0;color:#2b2119;border-radius:0 5px 5px 0;box-shadow:inset 10px 0 18px -12px rgba(0,0,0,.4),0 20px 34px -18px rgba(0,0,0,.5);padding:16px 16px 14px 22px;font-size:.8125rem;line-height:1.42;overflow:hidden}
+.book-block b.bh{display:block;font:700 1rem/1.2 var(--display);margin-bottom:6px}
+.book-block ul{margin:0 0 8px;padding-left:16px}
+.book-block li{margin-bottom:4px}
+.book-block q{display:block;font:italic 400 .875rem/1.4 var(--display);border-top:1px solid rgba(43,33,25,.25);padding-top:7px}
+.book-cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.book.open .book-cover{transform:rotateY(-150deg)}
+.cover-f,.cover-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 6px 6px 2px}
+.cover-f{background:#e8ddc3;color:#1d1611;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:13% 10% 11%;box-shadow:inset 0 0 0 7px #e8ddc3,inset 0 0 0 8px #3a2c20,0 22px 36px -16px rgba(0,0,0,.55)}
+.cover-b{transform:rotateY(180deg);background:#d6c9ab repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0 2px,transparent 2px 8px)}
+.cf1{font-size:clamp(1.9rem,4.5vw,2.5rem);line-height:1}
+.cf2{font:italic 400 .9rem/1.3 var(--display)}
+.cf3{font:700 1rem var(--display)}
+.cf4{font:400 .8125rem var(--display);letter-spacing:.02em}
+.pull{margin:4px 0 0;padding:0 0 0 18px;border-left:3px solid var(--red);font:italic 400 1.2rem/1.45 var(--display)}
+.pull cite{display:block;margin-top:8px;font:400 .8125rem/1.4 var(--text);color:var(--muted)}
+.strip{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink)}
+.strip li{position:relative;padding:16px 14px 0 0}
+.strip li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.strip li:last-child::before{background:var(--red)}
+.strip b{display:block;font:700 1.35rem/1.1 var(--display);white-space:nowrap}
+.strip span{font-size:.9375rem}
+/* room */
+.stage-lbl{text-align:center;font-size:.8125rem;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:5px;margin:0 auto 14px;width:62%}
+.seats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2.4vw,24px)}
+.block{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.block i{aspect-ratio:1;border-radius:4px 4px 2px 2px;background:rgba(127,120,112,.32);background:color-mix(in srgb,var(--ink) 20%,transparent)}
+.block i.d{background:var(--ink)}
+.missing{display:flex;gap:12px;align-items:center;margin:18px 0 14px;padding:10px 12px;border:1.5px dashed var(--red);border-radius:8px}
+.redseat{width:24px;height:24px;border:2.5px solid var(--red);border-radius:5px 5px 2px 2px;flex:none}
+.sw{background:rgba(127,120,112,.32)!important;background:color-mix(in srgb,var(--ink) 20%,transparent)!important}
+.sw.d{background:var(--ink)!important}
+.bigfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.bigfacts b{display:block;font:700 clamp(2.3rem,4.6vw,3.5rem)/1 var(--display);font-variant-numeric:lining-nums}
+.bigfacts span{color:var(--muted);font-size:.9375rem}
+.labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px 22px}
+.label{border-top:1px solid var(--ink);padding:12px 0 6px}
+.label h3{font-size:1.15rem;margin-bottom:.35em}
+.label p{font-size:.975rem;margin:0 0 .5em}
+.people{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pcard{display:flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;min-height:54px;text-align:left}
+.pcard:hover{border-color:var(--ink)}
+.pcard b{display:block;font-size:.95rem;line-height:1.2}
+.pcard small{display:block;font-size:.8125rem;color:var(--muted)}
+.portrait{display:block;clip-path:circle(50%);flex:none}
+/* program */
+.doc{margin:0;background:var(--paper);color:var(--paperink);padding:clamp(26px,4vw,46px);border-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 26px 50px -30px rgba(0,0,0,.5);position:relative}
+.doc::before{content:"";position:absolute;inset:10px;border:1px solid rgba(43,33,25,.35);border-radius:2px;pointer-events:none}
+.doc-h{font-size:clamp(2.1rem,4vw,3rem);line-height:1;margin:0 0 .25em}
+.doc-sub{font-size:.875rem;color:#6d5f50}
+.goal{font:400 clamp(1.4rem,2.5vw,1.95rem)/1.3 var(--display);margin:.7em 0}
+.goal mark{background:none;color:var(--paperred);font-weight:700;border-bottom:3px solid currentColor}
+.doc-de{font:italic 400 1rem/1.45 var(--display);color:#5b4c3e;margin:0}
+.why{margin-top:22px}
+.why h3{margin-bottom:.4em}
+.why .frak{font-size:1.35em}
+.means-list{display:grid;gap:10px}
+.means{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:16px 18px;cursor:pointer;min-height:118px;align-content:start}
+.means:hover{border-color:var(--ink)}
+.means .n{grid-row:span 2;font:700 2rem/1 var(--display);color:var(--red)}
+.means .tx{font-size:1.02rem;line-height:1.45}
+.means .flip{font-size:.8125rem;color:var(--muted)}
+.means.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.means.on .n{color:inherit}
+.means.on .flip{color:inherit;opacity:.75}
+/* organization */
+.org{display:grid}
+.tier{border:1.5px solid var(--ink);border-radius:10px;padding:14px 18px;background:var(--card)}
+.tier.main{background:var(--ink);color:var(--bg)}
+.tier b{display:block;font:700 1.3rem/1.2 var(--display);margin-bottom:2px}
+.tier span{font-size:.975rem}
+.arrow{display:flex;align-items:center;gap:10px;padding:4px 0 4px 26px;color:var(--muted);font-size:.875rem}
+.arrow svg{width:16px;height:34px;fill:none;stroke:var(--ink);stroke-width:2}
+.insight{margin-top:22px;padding:16px 18px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
+.alt .insight{background:var(--card)}
+.insight h3{margin-bottom:.35em}
+.insight p{margin:0;font-size:.975rem}
+.tools{list-style:none;margin:0;padding:0}
+.tools li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.tools .k{font:700 1.15rem/1.2 var(--display)}
+.tools .y{display:block;font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tools p{margin:0;font-size:.975rem}
+.tools button{margin-top:6px}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px;padding-top:16px;border-top:2px solid var(--ink)}
+.results b{display:block;font:700 clamp(2rem,4vw,3rem)/1 var(--display)}
+.results span{font-size:.9375rem;color:var(--muted)}
+/* voice */
+.band-red{background:var(--redband);color:#fbf1ec;overflow:hidden}
+.band-red .src{color:#efcdc6}
+.tatreez{position:absolute;left:0;right:0;top:12px;display:block;width:100%;height:28px}
+.tatreez.b{top:auto;bottom:12px}
+.letter{margin:22px 0 0;background:var(--paper);color:var(--paperink);padding:clamp(20px,3.4vw,38px);border-radius:3px;box-shadow:0 26px 50px -28px rgba(0,0,0,.65);transform:rotate(.5deg)}
+.letter-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:.875rem;color:#6a5a4a;border-bottom:1px solid rgba(43,33,25,.25);padding-bottom:10px;margin-bottom:14px}
+.letter blockquote{margin:14px 0 6px;font:700 clamp(1.5rem,2.8vw,2.1rem)/1.2 var(--display);color:var(--paperred)}
+.letter blockquote span{display:block;font:italic 400 1rem/1.4 var(--display);color:#6a5a4a;margin-top:8px}
+.letter figcaption{font-size:.8125rem;color:#6d5f50}
+.voice-side article{border-top:1px solid rgba(255,255,255,.3);padding:16px 0 10px}
+.voice-side article:first-child{border-top:0;padding-top:0}
+.voice-side h3{font-size:1.3rem;margin-bottom:.4em}
+.voice-side p{margin:0 0 .5em}
+.voice-side blockquote{margin:0;font:italic 400 1.15rem/1.45 var(--display)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.ticks li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px}
+.ticks b{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* challenge */
+.band-ink{background:var(--inkband);color:#f6f0e8}
+.band-ink .lead{color:#cfc5b8}
+.band-ink .btn.solid{background:#f6f0e8;color:#161210;border-color:#f6f0e8}
+.quiz{max-width:1040px;margin:0 auto}
+.teamset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 18px}
+.teamset label{display:block;font-size:.875rem;color:#cfc5b8;margin-bottom:6px}
+.teamset input{width:100%;min-height:48px;padding:10px 14px;font-size:1rem;border-radius:8px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff}
+.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.team{border:1.5px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:border-color .2s,box-shadow .2s}
+.team.turn{border-color:#ffd27a;box-shadow:0 0 0 3px rgba(255,210,122,.22)}
+.team span{font-weight:600;font-size:1.05rem}
+.team small{display:block;font-size:.8125rem;color:#ffd27a;font-weight:500}
+.team b{font:700 clamp(2.4rem,5vw,3.6rem)/1 var(--display);font-variant-numeric:tabular-nums lining-nums}
+.qcard{background:#fff;color:#161210;border-radius:14px;padding:clamp(18px,3vw,32px)}
+.qmeta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9375rem;color:#5d5751}
+.timer{height:8px;border-radius:99px;background:#ebe4da;overflow:hidden;margin:10px 0 16px}
+.timer i{display:block;height:100%;background:#161210;transition:width 1s linear}
+.timer.low i{background:#b3122e}
+.qtext{font:700 clamp(1.45rem,3vw,2.15rem)/1.2 var(--display);margin:0 0 18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;gap:12px;align-items:center;min-height:60px;padding:10px 14px;border:1.5px solid #d8cfc3;border-radius:10px;background:#fff;color:#161210;font:600 1.05rem/1.3 var(--text);text-align:left;cursor:pointer}
+.opt:hover:not(:disabled){border-color:#161210}
+.opt .L{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#161210;color:#fff;font-weight:700;flex:none}
+.opt.right{border-color:#4d6a12;background:#eef5dc}
+.opt.right .L{background:#4d6a12}
+.opt.wrong{border-color:#b3122e;background:#fbe6e9}
+.opt.wrong .L{background:#b3122e}
+.opt:disabled{cursor:default}
+.explain{margin-top:16px;padding:12px 16px;border-radius:8px;background:#f4efe8;font-size:1rem}
+.qcard .row{justify-content:flex-end;margin-bottom:0}
+.qcard .btn{color:#161210}
+.qcard .btn.solid{background:#161210;color:#fff;border-color:#161210}
+.winner{font:700 clamp(2rem,5vw,3.4rem)/1.1 var(--display);margin:6px 0 8px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-24px;width:10px;height:15px;border-radius:2px;animation:fall 3s cubic-bezier(.25,.6,.4,1) forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),112vh,0) rotate(var(--r))}}
+/* fifty */
+.diaryline{font:500 clamp(1.6rem,3vw,2.4rem)/1.3 var(--hand);margin:.6em 0}
+.fifty .blank{background:repeating-linear-gradient(-45deg,var(--ink) 0 6px,var(--muted) 6px 12px);color:var(--bg)}
+.fifty mark.rev{color:var(--red)}
+.counter{font:700 clamp(5rem,15vw,10.5rem)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums lining-nums;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:6px 0}
+.counter em{font:600 1.1rem var(--text);color:var(--red);font-style:normal;letter-spacing:0}
+.dated{list-style:none;margin:0 0 22px;padding:0}
+.dated li{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line);animation:pop .5s ease-out both}
+.dated li:nth-child(2){animation-delay:.25s}
+.dated li:nth-child(3){animation-delay:.5s}
+.dated b{white-space:nowrap}
+.wait{color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.thanks{font:700 clamp(1.6rem,3vw,2.2rem)/1.2 var(--display);margin-top:26px}
+/* sources */
+.srclist{margin:0;padding-left:18px;display:grid;gap:10px;font-size:.975rem}
+/* presenter */
+.pbar{position:fixed;z-index:40;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:rgba(20,17,15,.94);color:#fff;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
+.pb{min-width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;cursor:pointer;font:600 .875rem var(--text);white-space:nowrap;flex:none}
+.pb:hover{background:rgba(255,255,255,.12)}
+.pb:disabled{opacity:.35;cursor:default}
+.pb.on{background:#fff;color:#111}
+.pb.warn{color:#ffd27a}
+.pb.over{color:#ff6b7d}
+.pb-name{padding:0 6px;font-size:.875rem;white-space:nowrap;flex:none}
+.of{opacity:.6;font-weight:400}
+.sep{width:1px;height:24px;background:rgba(255,255,255,.2);margin:0 4px;flex:none}
+.notes{position:fixed;z-index:39;left:50%;bottom:78px;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:0 20px 50px -20px rgba(0,0,0,.55);max-height:42vh;overflow:auto}
+.notes-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.notes-h span{color:var(--muted);font-size:.875rem}
+.notes p{margin:0}
+html.presenting{font-size:112.5%;scroll-snap-type:y proximity;scroll-padding-top:0}
+.presenting main>section,.presenting main>footer{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding-bottom:max(96px,8vw)}
+.presenting main>.hero{padding-bottom:0;justify-content:flex-start}
+.presenting .fig3d{height:100vh}
+/* modal + toast */
+.modal-back{position:fixed;inset:0;z-index:60;background:rgba(10,8,7,.64);display:grid;place-items:center;padding:16px;animation:fadein .2s ease-out}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.modal{position:relative;width:min(580px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:12px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 80px -20px rgba(0,0,0,.75)}
+.modal-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg2);cursor:pointer;display:grid;place-items:center}
+.modal-top{display:flex;gap:16px;align-items:center;margin-bottom:14px;padding-right:44px}
+.modal-k{font-size:.875rem;color:var(--muted);margin:0 0 4px}
+.modal h3{font-size:clamp(1.5rem,3vw,1.9rem)}
+.modal .dates{margin:4px 0 0;color:var(--muted);font-size:.9375rem}
+.modal blockquote{margin:14px 0;padding-left:16px;border-left:3px solid var(--red);font:italic 400 1.15rem/1.45 var(--display)}
+.modal blockquote cite{display:block;font:400 .8125rem var(--text);color:var(--muted);margin-top:6px}
+.toast{position:fixed;z-index:70;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:.9375rem;max-width:calc(100vw - 32px)}
+@media (min-width:900px){
+  .top{position:sticky;top:0}
+  .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .land-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+  .diary-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}
+  .program-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .room-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+  .book-wrap{align-items:flex-end;padding-right:6%}
+}
+@media (max-width:760px){
+  .placard{position:relative;left:auto;bottom:auto;width:auto;border-radius:0;box-shadow:none}
+  .fig3d{height:64vh;min-height:360px}
+  .presenting .fig3d{height:64vh}
+  .model-label{display:none}
+  .strip{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid var(--ink);margin-left:6px}
+  .strip li{padding:0 0 16px 20px}
+  .strip li::before{top:4px;left:-7px}
+  .book.open .book-cover{transform:rotateY(-118deg)}
+}
+@media (max-width:620px){
+  .opts,.teamset{grid-template-columns:minmax(0,1fr)}
+  .dated li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .hide-sm{display:none}
+  .units{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .tools li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .score{gap:8px}
+  .team{padding:10px 12px}
+}
+@media (max-width:480px){.tag span{display:none}.tag,.tag.flip{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="root">
+  <div class="boot">
+    <h1>Three days in Basel</h1>
+    <p>The First Zionist Congress, 29–31 August 1897</p>
+    <p id="boot-status">Opening the exhibit…</p>
+  </div>
+</div>
+<noscript><p style="padding:24px">This presentation needs JavaScript turned on.</p></noscript>
+<script>window.__bootT=setTimeout(function(){var s=document.getElementById('boot-status');if(s)s.textContent='Still loading. A slow connection can take a while; if nothing appears, reload the page.';},15000);</script>
+<script>document.getElementById('boot-status').textContent='Loading React (1 of 3)…';</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>document.getElementById('boot-status').textContent='Loading the 3D engine (2 of 3)…';</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>document.getElementById('boot-status').textContent='Building the exhibit (3 of 3)…';</script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.24.7/babel.min.js"></script>
+<script>window.addEventListener('error',function(){var s=document.getElementById('boot-status');if(s)s.textContent='Part of the page failed to load. Check the internet connection and reload.';});</script>
+<script type="text/babel" data-presets="react">
+(function () {
+const { useState, useEffect, useRef } = React;
+const RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const HOT = window.claude && window.claude.hot;
+const SNAP = {};
+let BOOT = {};
+
+/* ------------------------------------------------------------------ content */
+const SECTIONS = [
+  { id: 'top', name: 'Basel, 1897', time: '0:00–0:30' },
+  { id: 'diary', name: 'The diary', time: '0:30–1:15' },
+  { id: 'land', name: 'The land', time: '1:15–2:30' },
+  { id: 'room', name: 'The room', time: '2:30–4:00' },
+  { id: 'program', name: 'The program', time: '4:00–5:15' },
+  { id: 'organization', name: 'The organization', time: '5:15–6:15' },
+  { id: 'voice', name: 'The missing voice', time: '6:15–7:15' },
+  { id: 'challenge', name: 'Class challenge', time: '7:15–9:30' },
+  { id: 'fifty', name: 'Fifty years', time: '9:30–10:00' },
+  { id: 'sources', name: 'Sources', time: 'if asked' },
+];
+
+const NOTES = {
+  top: 'Introduce the topic: the First Zionist Congress, Basel, 29–31 August 1897 (book p. 52, topic 2). Click “Recreate the opening”. State the theme: a plan for Palestine, made in Europe, without Palestinians.',
+  diary: 'Read the entry or press Listen. Ask the class to guess the first hidden phrase, then reveal it. Leave the second one hidden until the very end.',
+  land: 'Give the book’s numbers (p. 50): 462,465 people in 1878, about 3% of them Jewish. Then Europe: the colonial age, nationalism, persecution. Open the pamphlet and read the Sultan line.',
+  room: 'About 200 people from 17 countries; 69 were sent by Zionist societies. Why Basel, the white-tie rule, the opening speech (press “Hear it in German”). Point at the red outline: no seat for Palestine’s majority.',
+  program: 'Read the aim. Press “Say Heimstätte”. Click the four means one by one to show what each became. Stress it: “home” in public, “state” in private.',
+  organization: 'Members pay the shekel and elect the Congress, which elects Herzl’s executive. Run through the five tools quickly and finish on the 1914 numbers (p. 51).',
+  voice: 'Al-Khalidi’s 1899 letter (Reading 1.1, p. 7). Play the line in French. Contrast Herzl’s public reply with his private diary. Palestinians did respond: petitions, deputies, newspapers.',
+  challenge: 'Split the room into Team Jaffa and Team Nablus. About 20 seconds per question. If time is short, skip ahead to the last question.',
+  fifty: 'Reveal “fifty”: 1897 + 50 = 1947. Read the three dates, ask the discussion question, then thank the class.',
+  sources: 'Point to the book pages if anyone asks where the information comes from.',
+};
+
+const CARDS = {
+  herzl: {
+    kicker: 'Exhibit card', title: 'Theodor Herzl', dates: '1860–1904, organizer of the Congress',
+    portrait: { beard: 'long', hair: '#1e1814', beardColor: '#1e1814' },
+    body: [
+      'A Hungarian-born Jewish journalist and playwright based in Vienna. As Paris correspondent for a Vienna newspaper he watched the antisemitism stirred up by the Dreyfus Affair.',
+      'In 1896 he published Der Judenstaat, which gathered existing Zionist ideas into one plan. In 1897 he convened the Basel Congress and became president of the new Zionist Organization.',
+      'He spent his last years on diplomacy, meeting Kaiser Wilhelm II in 1898 and Sultan Abd al-Hamid II in 1901, who turned him down. He died in 1904, aged 44.',
+    ],
+    quote: { t: 'We want to lay the foundation stone of the house that will one day shelter the Jewish nation.', c: 'Opening speech, Basel, 29 August 1897' },
+    src: 'Book, pp. 7, 50, 52–53.',
+  },
+  nordau: {
+    kicker: 'Exhibit card', title: 'Max Nordau', dates: '1849–1923, vice-president of the Congress',
+    portrait: { beard: 'full', hair: '#9a948c', beardColor: '#d3ccc1', bald: true },
+    body: [
+      'A Hungarian-born doctor and best-selling author living in Paris, and Herzl’s closest ally.',
+      'At Basel he gave the opening survey of the condition of Jews across Europe, then led the committee that drafted the Basel Program.',
+      'He later explained that he chose the word Heimstätte, “homestead”, as a softer word for “state”, so as not to alarm the Ottoman rulers of Palestine.',
+    ],
+  },
+  lippe: {
+    kicker: 'Exhibit card', title: 'Karpel Lippe', dates: '1830–1915, opened the Congress',
+    portrait: { beard: 'long', hair: '#e7e2da', beardColor: '#ece7df', bald: true },
+    body: [
+      'A doctor from Iași in Romania and a veteran of the Hovevei Zion (“Lovers of Zion”) societies that had backed the first colonies in Palestine.',
+      'As the oldest delegate, he declared the Congress open on 29 August 1897.',
+    ],
+  },
+  khalidi: {
+    kicker: 'Exhibit card', title: 'Yusuf Diya al-Din Pasha al-Khalidi', dates: '1842–1906, former mayor of Jerusalem',
+    portrait: { beard: 'moustache', hair: '#3a2e26', beardColor: '#d9d3ca', hat: 'fez' },
+    body: [
+      'Born into one of Jerusalem’s leading families. He studied in Malta, Istanbul and Vienna and followed the European press.',
+      'He served as mayor of Jerusalem and represented the city in the first Ottoman Parliament of 1877.',
+      'In March 1899 he wrote to Herzl through Zadoc Kahn, the Chief Rabbi of France, warning that Palestine already had a people who would never accept being replaced.',
+    ],
+    src: 'Book, pp. 7, 47, 49.',
+  },
+  sultan: {
+    kicker: 'Exhibit card', title: 'Sultan Abd al-Hamid II', dates: 'Ruled the Ottoman Empire 1876–1909',
+    portrait: { beard: 'full', hair: '#2a2420', beardColor: '#2a2420', hat: 'fez' },
+    body: [
+      'He suspended the Ottoman constitution in 1878 and ruled as an absolute monarch for thirty years (book, p. 49).',
+      'Herzl offered to help pay off the empire’s debts in return for a charter for Jewish settlement in Palestine. The Sultan refused him again and again.',
+      'Yet immigration and land purchases went on: the capitulations let foreign subjects slip past Ottoman restrictions (book, pp. 49–50, 53).',
+    ],
+  },
+  presidium: {
+    kicker: 'In the model: the stage', title: 'The presidium table',
+    body: [
+      'Herzl was elected president of the Congress, with Max Nordau as a vice-president. From this table they ran three days of speeches, reports and votes, held in German.',
+      'Nordau opened the debates with a survey of the condition of Jews across Europe, then led the drafting of the Basel Program.',
+    ],
+    links: ['herzl', 'nordau'],
+  },
+  delegates: {
+    kicker: 'In the model: the floor', title: 'About 200 delegates',
+    body: [
+      'They came from 17 countries, most from Central and Eastern Europe, where the movement had taken shape (book, p. 50).',
+      '69 were sent by Zionist societies; the rest came as individual invitees. Women attended but could not vote until the Second Congress in 1898.',
+    ],
+    links: ['lippe'],
+  },
+  gallery: {
+    kicker: 'In the model: the galleries', title: 'Guests and the press',
+    body: [
+      'Journalists and guests came to watch. Herzl wanted the world to see a dignified national assembly, so he asked delegates to come to the opening in tailcoats and white ties.',
+    ],
+  },
+  basel: {
+    kicker: 'In the model: the hall', title: 'Why Basel?',
+    body: [
+      'The Congress was planned for Munich. Munich’s Jewish community leaders objected, worried it would make German Jews look disloyal, so Herzl moved it to Switzerland.',
+      'It met in the concert hall of the Stadtcasino, Basel’s municipal casino, from 29 to 31 August 1897.',
+    ],
+  },
+  chair: {
+    kicker: 'In the model: a symbol', title: 'The empty chair',
+    body: [
+      'This red chair is not historical. It marks who was missing.',
+      'The Ottoman count of 1878 found 403,795 Muslims and 43,659 Christians in Palestine, well over 90% of its people (book, p. 50). None of them was invited to discuss the future of their own country.',
+    ],
+  },
+};
+
+const SPOT_ANCHORS = [
+  { id: 'podium', card: 'herzl', label: 'Herzl', pos: [0, 3.35, -12.15] },
+  { id: 'presidium', card: 'presidium', label: 'Presidium', pos: [-4.4, 2.6, -14.3] },
+  { id: 'delegates', card: 'delegates', label: 'Delegates', pos: [4.6, 2.4, 2.6] },
+  { id: 'chair', card: 'chair', label: 'Empty chair', pos: [-1.2, 1.65, -7.6], red: true },
+  { id: 'gallery', card: 'gallery', label: 'Guests and press', pos: [-8.7, 6.4, 6], group: 'left', alt: [8.7, 6.4, 6], altGroup: 'right' },
+  { id: 'basel', card: 'basel', label: 'Why Basel?', pos: [0, 9.1, -16.7], group: 'front' },
+];
+
+const POP = [
+  { k: 'Muslims', n: 403795, c: 'var(--olive)' },
+  { k: 'Christians', n: 43659, c: 'var(--sand)' },
+  { k: 'Jews', n: 15011, c: 'var(--slate)' },
+];
+const POP_TOTAL = 462465;
+
+const CHIPS = [
+  ['1878', 'First Zionist colony founded in Palestine'],
+  ['1882', 'First wave of Zionist immigrants arrives'],
+  ['1880s–90s', 'Barons Rothschild and Hirsch pay for the colonies'],
+  ['1896', 'Herzl publishes Der Judenstaat'],
+  ['1897', 'Herzl convenes the Congress in Basel'],
+];
+
+const MEANS = [
+  { t: 'The promotion, on suitable lines, of the colonization of Palestine by Jewish agricultural and industrial workers.', p: 'More colonies and more settlers. By 1914 there were about 30 Zionist colonies and about 60,000 Jews in Palestine, more than half of them recent immigrants (book, p. 51).' },
+  { t: 'The organization and binding together of the whole of Jewry by means of appropriate institutions, local and international, in accordance with the laws of each country.', p: 'Zionist societies in every country. Anyone who paid the yearly shekel fee could vote for Congress delegates.' },
+  { t: 'The strengthening and fostering of Jewish national sentiment and consciousness.', p: 'Newspapers, Hebrew language and culture, and the rituals of the Congress itself, to make scattered communities feel like one nation.' },
+  { t: 'Preparatory steps toward obtaining government consent, where necessary, to the attainment of the aim of Zionism.', p: 'Diplomacy. Herzl courted the Sultan, the German Kaiser and Britain. Twenty years after Basel, Britain issued the Balfour Declaration (1917).' },
+];
+
+const TOOLS = [
+  { k: 'Diplomacy', y: '1898–1902', t: 'Win a charter for Palestine from the Sultan or a great power. Herzl met Kaiser Wilhelm II in 1898 and Sultan Abd al-Hamid II in 1901. The Sultan said no.', who: 'sultan' },
+  { k: 'Money', y: '1899', t: 'The Jewish Colonial Trust, the movement’s own bank, registered in London.' },
+  { k: 'Land', y: '1901', t: 'The Jewish National Fund bought land in Palestine for Jewish colonies, held in the name of the Jewish people and never sold on (book, pp. 50, 53).' },
+  { k: 'Settlement', y: '1908', t: 'The Palestine Office in Jaffa organized settlement on the ground.' },
+  { k: 'Voice', y: '1897', t: 'Die Welt, the weekly Herzl founded that summer, became the movement’s newspaper.' },
+];
+
+const QUIZ = [
+  { q: 'Where was the Congress first supposed to meet?', o: ['Vienna', 'Munich', 'Paris', 'Jerusalem'], a: 1, e: 'Munich’s Jewish community objected, so Herzl moved it to Basel, Switzerland.' },
+  { q: 'About how many people took part?', o: ['20', '200', '2,000', '20,000'], a: 1, e: 'About 200, from 17 countries. 69 of them were sent by Zionist societies.' },
+  { q: 'What did the Congress create to carry out its plan?', o: ['The Jewish National Fund', 'The Zionist Organization', 'The Ottoman Parliament', 'The British Mandate'], a: 1, e: 'The Zionist Organization (book, p. 50). The Jewish National Fund came later, in 1901.' },
+  { q: 'Why did the Basel Program ask for a “home” in Palestine instead of a “state”?', o: ['German has no word for state', 'To avoid alarming the Ottoman rulers', 'They only wanted a religious centre', 'It was a printing mistake'], a: 1, e: 'Max Nordau picked “Heimstätte” as a softer word for “state”.' },
+  { q: 'In the Ottoman count of 1878, what share of Palestine’s people were Jewish?', o: ['About 3%', 'About 15%', 'About 30%', 'About half'], a: 0, e: '15,011 out of 462,465 (book, p. 50).' },
+  { q: 'How many representatives of Palestine’s Arab majority were invited to Basel?', o: ['None', '5', '20', '69'], a: 0, e: 'None. Palestine’s future was planned without the people who lived there.' },
+  { q: 'What did Herzl write in his diary after the Congress?', o: ['“At Basel I founded a bank”', '“At Basel I founded the Jewish State”', '“At Basel I lost the vote”', '“At Basel I met the Sultan”'], a: 1, e: 'On 3 September 1897. How long did he think it would take? Find out next.' },
+];
+const QTIME = 20;
+
+const PROGRAM_DE = 'Der Zionismus erstrebt für das jüdische Volk die Schaffung einer öffentlich-rechtlich gesicherten Heimstätte in Palästina.';
+const OPENING_DE = 'Wir wollen den Grundstein legen zu dem Hause, das dereinst die jüdische Nation beherbergen wird.';
+const KHALIDI_EN = 'In the name of God, let Palestine be left alone.';
+const KHALIDI_FR = 'Au nom de Dieu, qu’on laisse tranquille la Palestine.';
+
+/* ------------------------------------------------------------------ sound + speech */
+const Sound = (() => {
+  let ctx = null, enabled = true, noise = null;
+  function ac() {
+    try {
+      if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); }
+      if (ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    } catch (e) { return null; }
+  }
+  function tone(freq, at, dur, type, vol, slideTo) {
+    const c = ac(); if (!c || !enabled) return;
+    const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function burst(at, dur, freq, vol, q) {
+    const c = ac(); if (!c || !enabled) return;
+    if (!noise) {
+      noise = c.createBuffer(1, c.sampleRate, c.sampleRate);
+      const d = noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const t = c.currentTime + at, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = noise; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q || 1.2;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(c.destination);
+    s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.02);
+  }
+  return {
+    get on() { return enabled; },
+    set on(v) { enabled = v; },
+    unlock() { ac(); },
+    knock(at) { tone(150, at || 0, 0.22, 'sine', 0.55, 60); burst(at || 0, 0.05, 900, 0.35, 0.8); },
+    gavel() { this.knock(0); this.knock(0.34); this.knock(0.68); },
+    applause(at, dur) {
+      for (let i = 0; i < dur * 70; i++) {
+        const tt = at + Math.random() * dur, fade = 1 - Math.max(0, (tt - at - dur * 0.6) / (dur * 0.4));
+        burst(tt, 0.06, 1200 + Math.random() * 1800, 0.04 + 0.1 * Math.random() * fade, 1.5);
+      }
+    },
+    good() { tone(660, 0, 0.16, 'triangle', 0.22); tone(990, 0.12, 0.32, 'triangle', 0.22); },
+    bad() { tone(160, 0, 0.5, 'sawtooth', 0.1, 90); },
+    tick() { tone(1250, 0, 0.05, 'square', 0.05); },
+    reveal() { tone(320, 0, 0.35, 'sine', 0.15, 880); },
+    fanfare() { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.13, 0.5, 'triangle', 0.16)); tone(1047, 0.55, 0.9, 'triangle', 0.14); },
+  };
+})();
+
+const Speech = {
+  ok: 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window,
+  say(text, lang, onEnd) {
+    if (!this.ok) return false;
+    try {
+      const s = window.speechSynthesis;
+      s.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      u.rate = lang.indexOf('en') === 0 ? 0.95 : 0.88;
+      const vs = s.getVoices() || [];
+      const v = vs.find(x => x.lang === lang) || vs.find(x => x.lang && x.lang.slice(0, 2) === lang.slice(0, 2));
+      if (v) u.voice = v;
+      u.onend = u.onerror = () => { if (onEnd) onEnd(); };
+      setTimeout(() => { try { s.speak(u); } catch (e) { if (onEnd) onEnd(); } }, 60);
+      return true;
+    } catch (e) { return false; }
+  },
+  stop() { try { window.speechSynthesis.cancel(); } catch (e) {} },
+};
+if (Speech.ok) { try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); } catch (e) {} }
+
+/* ------------------------------------------------------------------ small parts */
+const ICONS = {
+  next: 'M9 6l6 6-6 6', prev: 'M15 6l-6 6 6 6',
+  sound: 'M4 9h4l5-4v14l-5-4H4zM16.5 9.5a4 4 0 010 5M19 7a8 8 0 010 10',
+  mute: 'M4 9h4l5-4v14l-5-4H4zM17 10l4 4M21 10l-4 4',
+  stop: 'M7 7h10v10H7z', play: 'M8 5l11 7-11 7z', pause: 'M7 5h4v14H7zM13 5h4v14h-4z',
+  notes: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5',
+  expand: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+  close: 'M6 6l12 12M18 6L6 18', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14',
+  gavel: 'M14 3l7 7M11 6l7 7M12.5 4.5l-4 4 7 7 4-4M10 12l-7 7 2 2 7-7',
+  turn: 'M20 12a8 8 0 11-2.3-5.7M20 4v5h-5',
+  reset: 'M4 4v6h6M5.6 15a7 7 0 101.4-7.3L4 10',
+};
+function Ico({ n }) {
+  const filled = n === 'play' || n === 'pause' || n === 'stop';
+  return <svg className={'ico' + (filled ? ' f' : '')} viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[n]} /></svg>;
+}
+
+function Portrait({ beard, hair, beardColor, hat, bald, size }) {
+  const skin = '#d9ad86', s = size || 96;
+  return (
+    <svg className="portrait" viewBox="0 0 120 120" width={s} height={s} aria-hidden="true">
+      <rect width="120" height="120" style={{ fill: 'var(--bg2)' }} />
+      <path d="M14 120 C18 92 38 82 60 82 C82 82 102 92 106 120 Z" fill="#26232b" />
+      <path d="M52 84 L60 100 L68 84 Z" fill="#f3eee5" />
+      <rect x="53" y="68" width="14" height="18" rx="6" fill={skin} />
+      <ellipse cx="60" cy="52" rx="19" ry="23" fill={skin} />
+      {!bald && <path d="M41 50 C40 30 52 26 60 26 C70 26 80 31 79 50 C76 41 70 36 60 36 C51 36 45 41 41 50 Z" fill={hair} />}
+      {bald && <path d="M41.5 53 C40.5 46 41.5 42 44 39 L45 50 Z M78.5 53 C79.5 46 78.5 42 76 39 L75 50 Z" fill={hair} />}
+      {beard === 'long' && <path d="M41 54 C41 78 50 100 60 105 C70 100 79 78 79 54 C76 64 70 70 60 70 C50 70 44 64 41 54 Z" fill={beardColor} />}
+      {beard === 'full' && <path d="M41 54 C42 72 50 83 60 85 C70 83 78 72 79 54 C76 63 70 68 60 68 C50 68 44 63 41 54 Z" fill={beardColor} />}
+      {beard === 'moustache' && <path d="M48.5 61.5 C54 57 66 57 71.5 61.5 C66 64.5 54 64.5 48.5 61.5 Z" fill={beardColor} />}
+      {(beard === 'long' || beard === 'full') && <path d="M51 61.5 C56 58.5 64 58.5 69 61.5" stroke={beardColor} strokeWidth="3.4" fill="none" strokeLinecap="round" />}
+      <circle cx="52.5" cy="49" r="1.9" fill="#1b1410" />
+      <circle cx="67.5" cy="49" r="1.9" fill="#1b1410" />
+      <path d="M49.5 44.5h6M64.5 44.5h6" stroke="#1b1410" strokeWidth="1.6" strokeLinecap="round" />
+      {hat === 'fez' && <g><path d="M43 37 L45.5 17 C52 15 68 15 74.5 17 L77 37 C70 34 50 34 43 37 Z" fill="#a3172b" /><path d="M60 16 C64.5 18 67 24 66 32" stroke="#1b1410" strokeWidth="2" fill="none" /></g>}
+    </svg>
+  );
+}
+
+function Person({ color, hollow }) {
+  const st = hollow ? { fill: 'none', stroke: color, strokeWidth: 1.6 } : { fill: color };
+  return <svg viewBox="0 0 20 30" className="person" aria-hidden="true"><circle cx="10" cy="6.5" r="5" style={st} /><path d="M2.5 29 V19.5 a7.5 7.5 0 0 1 15 0 V29 Z" style={st} /></svg>;
+}
+
+function Listen({ text, lang, label }) {
+  const [on, setOn] = useState(false);
+  const onRef = useRef(false);
+  useEffect(() => () => { if (onRef.current) Speech.stop(); }, []);
+  if (!Speech.ok) return null;
+  const click = () => {
+    if (on) { Speech.stop(); onRef.current = false; setOn(false); return; }
+    const t = typeof text === 'function' ? text() : text;
+    const okay = Speech.say(t, lang || 'en-GB', () => { onRef.current = false; setOn(false); });
+    if (okay) { onRef.current = true; setOn(true); }
+  };
+  return <button type="button" className={'btn small listen' + (on ? ' on' : '')} onClick={click} aria-pressed={on}><Ico n={on ? 'stop' : 'sound'} />{on ? 'Stop' : label}</button>;
+}
+
+function Blank({ shown, onShow, text }) {
+  if (shown) return <mark className="rev">{text}</mark>;
+  return <button type="button" className="blank" onClick={onShow} style={{ minWidth: (text.length * 0.42 + 2.4) + 'em' }} aria-label="Reveal the hidden words">?</button>;
+}
+
+function Tatreez({ bottom }) {
+  const id = bottom ? 'tzb' : 'tzt', cells = [];
+  for (let y = -5; y <= 5; y++) for (let x = -5; x <= 5; x++) {
+    const d = Math.abs(x) + Math.abs(y);
+    if (d === 5 || d === 0) cells.push([x, y, '#f2d7a3']);
+    else if (d === 2) cells.push([x, y, '#1c0b0b']);
+  }
+  return (
+    <svg className={'tatreez' + (bottom ? ' b' : '')} aria-hidden="true" preserveAspectRatio="none">
+      <defs><pattern id={id} width="28" height="28" patternUnits="userSpaceOnUse">
+        {cells.map((c, i) => <rect key={i} x={14 + c[0] * 2.4 - 0.9} y={14 + c[1] * 2.4 - 0.9} width="1.8" height="1.8" fill={c[2]} />)}
+      </pattern></defs>
+      <rect width="100%" height="28" fill={'url(#' + id + ')'} />
+    </svg>
+  );
+}
+
+class Boundary extends React.Component {
+  constructor(p) { super(p); this.state = { err: null }; }
+  static getDerivedStateFromError(err) { return { err }; }
+  componentDidCatch(err) { console.error(err); }
+  render() { return this.state.err ? <div className="oops">This part of the exhibit could not load ({String(this.state.err.message || this.state.err)}).</div> : this.props.children; }
+}
+
+/* ------------------------------------------------------------------ 3D model */
+function buildHall(T, scene) {
+  const HW = 10, HL = 17, HH = 11;
+  const geos = [], mats = [];
+  const G = x => { geos.push(x); return x; };
+  const M = (c, o) => { const m = new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.82, metalness: 0.04 }, o || {})); mats.push(m); return m; };
+  const BM = (c, o) => { const m = new T.MeshBasicMaterial(Object.assign({ color: c }, o || {})); mats.push(m); return m; };
+  const box = (w, h, d) => G(new T.BoxGeometry(w, h, d));
+  const plane = (w, h) => G(new T.PlaneGeometry(w, h));
+  const add = (geo, mat, x, y, z, parent) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); (parent || scene).add(m); return m; };
+  const dummy = new T.Object3D();
+  const inst = (geo, mat, list, parent) => {
+    const im = new T.InstancedMesh(geo, mat, list.length);
+    list.forEach((p, i) => {
+      dummy.position.set(p[0], p[1], p[2]);
+      dummy.rotation.set(p[3] || 0, p[4] || 0, 0);
+      dummy.scale.set(1, 1, 1);
+      dummy.updateMatrix();
+      im.setMatrixAt(i, dummy.matrix);
+    });
+    im.instanceMatrix.needsUpdate = true;
+    (parent || scene).add(im);
+    return im;
+  };
+
+  const wallM = M(0xeadfc7), wall2M = M(0xd9c9a8), floorM = M(0x74502e, { roughness: 0.62 }), stageM = M(0x4a2f1b, { roughness: 0.55 });
+  const goldM = M(0xc9a04c, { metalness: 0.55, roughness: 0.38 }), clothM = M(0x2d5a3c), velvetM = M(0x7d1c25), chairM = M(0x5f1a1f);
+  const plinthM = M(0x271a12, { roughness: 0.6 }), suitM = M(0x1b1a1f, { roughness: 0.9 }), skinM = M(0xd8ad88, { roughness: 0.7 });
+  const beardM = M(0x231b16), shirtM = M(0xf3eee5);
+  const suitW = M(0xffffff, { roughness: 0.92 }), skinW = M(0xffffff, { roughness: 0.7 }), beardW = M(0xffffff, { roughness: 0.95 });
+  const glowM = BM(0xffe2a6), winM = BM(0xc4d6e6);
+  const redM = M(0xc4142f, { emissive: 0x55000f, roughness: 0.5 });
+  const ringM = BM(0xff3d57, { transparent: true, opacity: 0.7, side: T.DoubleSide, depthWrite: false });
+
+  const g = { left: new T.Group(), right: new T.Group(), back: new T.Group(), front: new T.Group(), ceil: new T.Group() };
+  Object.keys(g).forEach(k => scene.add(g[k]));
+
+  add(box(HW * 2 + 1.6, 1.2, HL * 2 + 1.6), plinthM, 0, -0.62, 0);
+  add(plane(HW * 2, HL * 2), floorM, 0, 0, 0).rotation.x = -Math.PI / 2;
+  add(plane(1.5, 21.5), velvetM, 0, 0.01, 2.4).rotation.x = -Math.PI / 2;
+
+  add(plane(HL * 2, HH), wallM, -HW, HH / 2, 0, g.left).rotation.y = Math.PI / 2;
+  add(plane(HL * 2, HH), wallM, HW, HH / 2, 0, g.right).rotation.y = -Math.PI / 2;
+  add(plane(HW * 2, HH), wallM, 0, HH / 2, HL, g.back).rotation.y = Math.PI;
+  add(plane(HW * 2, HH), wall2M, 0, HH / 2, -HL, g.front);
+  add(plane(HW * 2, HL * 2), wallM, 0, HH, 0, g.ceil).rotation.x = Math.PI / 2;
+
+  const pz = [];
+  for (let z = -15; z <= 15.01; z += 3.75) pz.push(z);
+  const mids = pz.slice(1).map((z, i) => (z + pz[i]) / 2);
+  const colGeo = G(new T.CylinderGeometry(0.16, 0.16, 4.45, 12));
+  [-1, 1].forEach(s => {
+    const grp = s < 0 ? g.left : g.right, x = s * HW;
+    inst(box(0.45, HH, 0.7), wall2M, pz.map(z => [x - s * 0.22, HH / 2, z]), grp);
+    inst(box(0.62, 0.45, 0.86), goldM, pz.map(z => [x - s * 0.3, HH - 0.9, z]), grp);
+    inst(plane(1.5, 3.3), winM, mids.map(z => [x - s * 0.03, 7.9, z, 0, -s * Math.PI / 2]), grp);
+    add(box(0.5, 0.45, HL * 2), goldM, x - s * 0.25, HH - 0.25, 0, grp);
+    add(box(2.5, 0.32, 23), wall2M, x - s * 1.25, 4.6, 5.5, grp);
+    add(box(0.1, 0.85, 23), wall2M, x - s * 2.5, 5.18, 5.5, grp);
+    add(box(0.16, 0.08, 23), goldM, x - s * 2.5, 5.64, 5.5, grp);
+    inst(colGeo, goldM, [-4.5, 0.5, 5.5, 10.5, 15.5].map(z => [x - s * 2.3, 2.22, z]), grp);
+  });
+  add(box(HW * 2, 0.32, 3), wall2M, 0, 4.6, HL - 1.5, g.back);
+  add(box(15, 0.85, 0.1), wall2M, 0, 5.18, HL - 3, g.back);
+  add(box(15, 0.08, 0.16), goldM, 0, 5.64, HL - 3, g.back);
+  inst(colGeo, goldM, [-6, -2.2, 2.2, 6].map(x => [x, 2.22, HL - 2.9]), g.back);
+  inst(box(1.8, 3.2, 0.12), stageM, [[-5, 1.6, HL - 0.07], [5, 1.6, HL - 0.07]], g.back);
+
+  const FZ = -HL;
+  add(box(2.6, 8.6, 0.35), velvetM, -6.6, 5.3, FZ + 0.25, g.front);
+  add(box(2.6, 8.6, 0.35), velvetM, 6.6, 5.3, FZ + 0.25, g.front);
+  add(box(16.5, 1.3, 0.5), velvetM, 0, 9.95, FZ + 0.3, g.front);
+  add(box(16.5, 0.12, 0.56), goldM, 0, 9.27, FZ + 0.3, g.front);
+  add(box(7.9, 5.0, 0.06), goldM, 0, 6.2, FZ + 0.06, g.front);
+  add(box(7.5, 4.6, 0.08), wall2M, 0, 6.2, FZ + 0.1, g.front);
+
+  inst(box(HW * 2, 0.35, 0.28), wall2M, pz.map(z => [0, HH - 0.18, z]), g.ceil);
+  inst(box(0.28, 0.35, HL * 2), wall2M, [[-3.4, HH - 0.18, 0], [3.4, HH - 0.18, 0]], g.ceil);
+
+  // stage, presidium table, lectern
+  add(box(16, 1.0, 6.6), stageM, 0, 0.5, -13.7);
+  add(box(16.04, 0.1, 0.06), goldM, 0, 0.95, -10.38);
+  inst(box(2, 0.5, 0.6), stageM, [[-4, 0.25, -10.1], [4, 0.25, -10.1]]);
+  add(box(9.2, 0.85, 1.3), clothM, 0, 1.425, -14.3);
+  add(box(0.95, 1.2, 0.62), stageM, 0, 1.6, -11.5);
+  add(box(1.05, 0.07, 0.8), goldM, 0, 2.24, -11.55).rotation.x = 0.22;
+
+  // Herzl at the lectern
+  const HZ = -12.15;
+  add(G(new T.CylinderGeometry(0.24, 0.3, 1.5, 12)), suitM, 0, 1.75, HZ);
+  add(G(new T.SphereGeometry(0.19, 16, 12)), skinM, 0, 2.7, HZ);
+  add(G(new T.SphereGeometry(0.16, 12, 10)), beardM, 0, 2.52, HZ + 0.11).scale.set(1, 1.5, 0.8);
+  add(box(0.14, 0.3, 0.02), shirtM, 0, 2.2, HZ + 0.27);
+
+  // delegates and presidium
+  let seed = 11;
+  const rnd = () => { seed = seed * 16807 % 2147483647; return seed / 2147483647; };
+  const pickc = arr => arr[Math.floor(rnd() * arr.length) % arr.length];
+  const suitCols = [0x18171b, 0x1f1d22, 0x24201c, 0x15151a, 0x2b2622].map(c => new T.Color(c));
+  const skinCols = [0xd9ae89, 0xcf9f78, 0xe2bc9a, 0xc99470].map(c => new T.Color(c));
+  const beardCols = [0x1f1712, 0x3a2a1f, 0x5a4a3c, 0x8d857a, 0x2a211a].map(c => new T.Color(c));
+  const figs = [], chairs = [];
+  let emptyAt = [-1.2, -7.6];
+  for (let r = 0; r < 14; r++) for (let side = -1; side <= 1; side += 2) for (let i = 0; i < 7; i++) {
+    const x = side * (1.2 + i * 0.97), z = -7.6 + r * 1.5;
+    if (r === 0 && side === -1 && i === 0) { emptyAt = [x, z]; continue; }
+    chairs.push([x, 0, z, -1]);
+    figs.push({ x: x + (rnd() - 0.5) * 0.06, y: 0, z: z, f: -1, beard: rnd() < 0.6, ph: rnd() * 6.28 });
+  }
+  for (let i = 0; i < 8; i++) {
+    const x = -3.85 + i * 1.1;
+    chairs.push([x, 1.0, -15.2, 1]);
+    figs.push({ x: x, y: 1.0, z: -15.2, f: 1, beard: rnd() < 0.7, ph: rnd() * 6.28 });
+  }
+  inst(box(0.5, 0.08, 0.5), chairM, chairs.map(c => [c[0], c[1] + 0.45, c[2]]));
+  inst(box(0.5, 0.55, 0.06), chairM, chairs.map(c => [c[0], c[1] + 0.75, c[2] - c[3] * 0.25]));
+
+  let nb = 0;
+  figs.forEach(f => { f.bi = f.beard ? nb++ : -1; f.cs = pickc(suitCols); f.ck = pickc(skinCols); f.cb = pickc(beardCols); });
+  const bodies = new T.InstancedMesh(G(new T.CylinderGeometry(0.19, 0.25, 0.8, 8)), suitW, figs.length);
+  const heads = new T.InstancedMesh(G(new T.SphereGeometry(0.16, 10, 8)), skinW, figs.length);
+  const shirts = new T.InstancedMesh(box(0.12, 0.26, 0.02), shirtM, figs.length);
+  const beards = new T.InstancedMesh(G(new T.SphereGeometry(0.12, 8, 6)), beardW, Math.max(1, nb));
+  const setFig = (k, f, lift, bob) => {
+    const y0 = f.y + lift + bob;
+    dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1);
+    dummy.position.set(f.x, y0 + 0.9, f.z); dummy.updateMatrix(); bodies.setMatrixAt(k, dummy.matrix);
+    dummy.position.set(f.x, y0 + 1.47, f.z); dummy.updateMatrix(); heads.setMatrixAt(k, dummy.matrix);
+    dummy.position.set(f.x, y0 + 1.08, f.z + f.f * 0.21); dummy.updateMatrix(); shirts.setMatrixAt(k, dummy.matrix);
+    if (f.bi >= 0) { dummy.position.set(f.x, y0 + 1.36, f.z + f.f * 0.1); dummy.scale.set(1, 1.25, 0.75); dummy.updateMatrix(); beards.setMatrixAt(f.bi, dummy.matrix); }
+  };
+  figs.forEach((f, k) => {
+    setFig(k, f, 0, 0);
+    bodies.setColorAt(k, f.cs);
+    heads.setColorAt(k, f.ck);
+    if (f.bi >= 0) beards.setColorAt(f.bi, f.cb);
+  });
+  [bodies, heads, shirts, beards].forEach(m => {
+    m.instanceMatrix.needsUpdate = true;
+    if (m.instanceColor) m.instanceColor.needsUpdate = true;
+    scene.add(m);
+  });
+
+  // the symbolic empty chair
+  const ex = emptyAt[0], ez = emptyAt[1];
+  add(box(0.5, 0.08, 0.5), redM, ex, 0.45, ez);
+  add(box(0.5, 0.55, 0.06), redM, ex, 0.75, ez + 0.25);
+  inst(box(0.06, 0.45, 0.06), redM, [[ex - 0.21, 0.22, ez - 0.21], [ex + 0.21, 0.22, ez - 0.21], [ex - 0.21, 0.22, ez + 0.21], [ex + 0.21, 0.22, ez + 0.21]]);
+  add(G(new T.RingGeometry(0.42, 0.64, 40)), ringM, ex, 0.02, ez).rotation.x = -Math.PI / 2;
+
+  // guests in the galleries
+  const gBody = G(new T.CylinderGeometry(0.17, 0.22, 0.75, 8)), gHead = G(new T.SphereGeometry(0.15, 10, 8));
+  const guests = (list, grp) => { inst(gBody, suitM, list.map(p => [p[0], 5.16, p[1]]), grp); inst(gHead, skinM, list.map(p => [p[0], 5.71, p[1]]), grp); };
+  const gz = [-4, -1.5, 1, 3.5, 6, 8.5, 11, 13.5, 16];
+  guests(gz.map(z => [-HW + 1.3, z]), g.left);
+  guests(gz.map(z => [HW - 1.3, z]), g.right);
+  guests([-7, -5.4, -3.8, -2.2, 2.2, 3.8, 5.4, 7].map(x => [x, HL - 1.6]), g.back);
+
+  // chandeliers
+  const bulbs = [];
+  [-7, 2, 11].forEach(z => {
+    add(G(new T.TorusGeometry(0.95, 0.05, 8, 28)), goldM, 0, 8.4, z).rotation.x = Math.PI / 2;
+    add(G(new T.TorusGeometry(0.55, 0.045, 8, 24)), goldM, 0, 8.8, z).rotation.x = Math.PI / 2;
+    add(G(new T.CylinderGeometry(0.03, 0.03, HH - 8.4, 6)), goldM, 0, (HH + 8.4) / 2, z);
+    for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; bulbs.push([Math.cos(a) * 0.95, 8.52, z + Math.sin(a) * 0.95]); }
+    for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2; bulbs.push([Math.cos(a) * 0.55, 8.92, z + Math.sin(a) * 0.55]); }
+    const pl = new T.PointLight(0xffd8a2, 0.7, 24, 1.6);
+    pl.position.set(0, 8.1, z);
+    scene.add(pl);
+  });
+  inst(G(new T.SphereGeometry(0.085, 8, 6)), glowM, bulbs);
+
+  scene.add(new T.HemisphereLight(0xfff1dc, 0x3a2617, 0.8));
+  const dl = new T.DirectionalLight(0xfff5e6, 0.45);
+  dl.position.set(-14, 26, 16);
+  scene.add(dl);
+  const spot = new T.SpotLight(0xfff0cc, 1.4, 40, 0.3, 0.55, 1.2);
+  spot.position.set(0, 10.5, -4);
+  spot.target.position.set(0, 1.8, HZ);
+  scene.add(spot);
+  scene.add(spot.target);
+
+  const smooth = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+  let openAt = -99, now = 0, animating = false;
+  function update(t) {
+    now = t;
+    ringM.opacity = 0.45 + 0.3 * Math.sin(t * 3);
+    const e = t - openAt;
+    let pulse = 0;
+    [0, 0.34, 0.68].forEach(k => { const d = e - k; if (d >= 0 && d < 0.3) pulse = Math.max(pulse, 1 - d / 0.3); });
+    spot.intensity = 1.4 + 1.6 * pulse + (e > 0.9 && e < 5.2 ? 0.6 : 0);
+    const s = smooth((e - 1.0) / 0.6) * (1 - smooth((e - 4.4) / 0.7));
+    if (s > 0.001 || animating) {
+      figs.forEach((f, k) => setFig(k, f, 0.5 * s, s * 0.035 * Math.sin(t * 19 + f.ph)));
+      bodies.instanceMatrix.needsUpdate = true;
+      heads.instanceMatrix.needsUpdate = true;
+      shirts.instanceMatrix.needsUpdate = true;
+      beards.instanceMatrix.needsUpdate = true;
+      animating = s > 0.001;
+    }
+  }
+  return {
+    g: g, HW: HW, HL: HL, HH: HH, update: update,
+    open() { openAt = now; },
+    dispose() { geos.forEach(x => x.dispose()); mats.forEach(x => x.dispose()); },
+  };
+}
+
+function HallModel({ onPick, opening }) {
+  const hostRef = useRef(null), canvasRef = useRef(null), tagsRef = useRef({}), api = useRef({});
+  const [failed, setFailed] = useState(false);
+  const [auto, setAuto] = useState(!RM);
+  const autoRef = useRef(!RM);
+  useEffect(() => { autoRef.current = auto; }, [auto]);
+
+  useEffect(() => {
+    const T = window.THREE, host = hostRef.current, canvas = canvasRef.current;
+    if (!T || !host || !canvas) { setFailed(true); return; }
+    let renderer;
+    try { renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true }); } catch (e) { setFailed(true); return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const scene = new T.Scene();
+    scene.background = new T.Color(0x0f0c0a);
+    scene.fog = new T.Fog(0x0f0c0a, 48, 115);
+    const camera = new T.PerspectiveCamera(38, 1, 0.5, 220);
+    const hall = buildHall(T, scene);
+    const target = new T.Vector3(0, 2.0, -1.5);
+    const view = { theta: 0.62, phi: 1.0, zoom: 1, baseR: 36, drag: false, lx: 0, ly: 0, goal: null, until: 0 };
+    let clock = 0, inView = true, raf = 0, last = performance.now();
+
+    api.current = {
+      zoom: d => { view.goal = null; view.zoom = Math.min(1.6, Math.max(0.55, view.zoom * (d > 0 ? 0.85 : 1.18))); },
+      reset: () => { view.goal = { theta: 0.62, phi: 1.0, zoom: 1 }; view.until = clock + 1.8; },
+      opening: () => { hall.open(); view.goal = { theta: 0.32, phi: 1.04, zoom: 0.8 }; view.until = clock + 5.5; },
+    };
+
+    const tagW = {}, tagFlip = {};
+    const resize = () => {
+      const w = host.clientWidth, h = host.clientHeight;
+      if (!w || !h) return;
+      for (const k in tagW) delete tagW[k];
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      if (w > 760) camera.setViewOffset(w, h, -w * 0.14, h * 0.03, w, h); else camera.clearViewOffset();
+      camera.updateProjectionMatrix();
+      const a = w / h;
+      view.baseR = a < 1.15 ? Math.min(64, 38 / Math.pow(a / 1.15, 0.9)) : 36;
+    };
+    const ro = new ResizeObserver(resize);
+    ro.observe(host);
+    resize();
+    const io = new IntersectionObserver(ents => { inView = ents[0].isIntersecting; }, { threshold: 0.01 });
+    io.observe(host);
+
+    const down = e => { view.drag = true; view.goal = null; view.lx = e.clientX; view.ly = e.clientY; canvas.style.cursor = 'grabbing'; };
+    const move = e => {
+      if (!view.drag) return;
+      const dx = e.clientX - view.lx, dy = e.clientY - view.ly;
+      view.lx = e.clientX; view.ly = e.clientY;
+      view.theta -= dx * 0.006;
+      view.phi = Math.min(1.38, Math.max(0.42, view.phi - dy * 0.004));
+      if (autoRef.current) { autoRef.current = false; setAuto(false); }
+    };
+    const up = () => { view.drag = false; canvas.style.cursor = ''; };
+    canvas.addEventListener('pointerdown', down);
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+
+    const v3 = new T.Vector3();
+    const frame = nowMs => {
+      raf = requestAnimationFrame(frame);
+      const dt = Math.min(0.05, (nowMs - last) / 1000);
+      last = nowMs;
+      if (!inView || document.hidden) return;
+      clock += dt;
+      if (view.goal) {
+        view.theta = Math.atan2(Math.sin(view.theta), Math.cos(view.theta));
+        const k = Math.min(1, dt * 2.2);
+        view.theta += (view.goal.theta - view.theta) * k;
+        view.phi += (view.goal.phi - view.phi) * k;
+        view.zoom += (view.goal.zoom - view.zoom) * k;
+        if (clock > view.until) view.goal = null;
+      } else if (autoRef.current && !view.drag) view.theta += dt * 0.05;
+      const r = view.baseR * view.zoom, sp = Math.sin(view.phi);
+      camera.position.set(target.x + r * sp * Math.sin(view.theta), target.y + r * Math.cos(view.phi), target.z + r * sp * Math.cos(view.theta));
+      camera.lookAt(target);
+      const cp = camera.position, g = hall.g;
+      g.left.visible = cp.x > -hall.HW;
+      g.right.visible = cp.x < hall.HW;
+      g.back.visible = cp.z < hall.HL;
+      g.front.visible = cp.z > -hall.HL;
+      g.ceil.visible = cp.y < hall.HH;
+      hall.update(clock);
+      renderer.render(scene, camera);
+      const w = host.clientWidth, h = host.clientHeight;
+      SPOT_ANCHORS.forEach(a => {
+        const el = tagsRef.current[a.id];
+        if (!el) return;
+        let pos = a.pos, grp = a.group;
+        if (a.alt && cp.x < 0) { pos = a.alt; grp = a.altGroup; }
+        v3.set(pos[0], pos[1], pos[2]).project(camera);
+        if ((grp && !g[grp].visible) || v3.z > 1 || Math.abs(v3.x) > 1.05 || Math.abs(v3.y) > 1.05) { el.style.display = 'none'; return; }
+        if (el.style.display !== 'flex') el.style.display = 'flex';
+        const px = (v3.x + 1) / 2 * w;
+        let py = (1 - v3.y) / 2 * h;
+        const tw = tagW[a.id] || (tagW[a.id] = el.offsetWidth);
+        // near the right edge the label goes to the left of its dot
+        const flip = px - 17 + tw > w - 8 && px - tw + 17 > 8;
+        if (tagFlip[a.id] !== flip) { tagFlip[a.id] = flip; el.classList.toggle('flip', flip); }
+        const left = flip ? px - tw + 17 : px - 17;
+        // keep labels clear of the zoom buttons in the bottom-right corner
+        if (left + tw > w - 228 && py > h - 86) py = h - 86;
+        el.style.transform = 'translate(' + (flip ? px - tw + 34 : px).toFixed(1) + 'px,' + py.toFixed(1) + 'px)';
+      });
+    };
+    raf = requestAnimationFrame(frame);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+      canvas.removeEventListener('pointerdown', down);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+      hall.dispose();
+      renderer.dispose();
+    };
+  }, []);
+
+  useEffect(() => { if (opening && api.current.opening) api.current.opening(); }, [opening]);
+
+  return (
+    <div className="fig3d" ref={hostRef}>
+      <canvas ref={canvasRef} aria-label="3D model of the congress hall. Drag to turn it." role="img" />
+      {failed ? <div className="nogl"><p>The 3D model needs WebGL, which is switched off in this browser. Everything else on the page still works.</p></div> : (
+        <>
+          <p className="model-label">Scale model of the Stadtcasino concert hall. Artistic reconstruction.</p>
+          {SPOT_ANCHORS.map(a => (
+            <button key={a.id} type="button" className={'tag' + (a.red ? ' red' : '')} ref={el => { tagsRef.current[a.id] = el; }} onClick={() => onPick(a.card)} aria-label={'Open exhibit card: ' + a.label}><i /><span>{a.label}</span></button>
+          ))}
+          <div className="model-ui">
+            <button type="button" className="ui-btn" onClick={() => api.current.zoom && api.current.zoom(1)} aria-label="Zoom in"><Ico n="plus" /></button>
+            <button type="button" className="ui-btn" onClick={() => api.current.zoom && api.current.zoom(-1)} aria-label="Zoom out"><Ico n="minus" /></button>
+            <button type="button" className={'ui-btn' + (auto ? ' on' : '')} onClick={() => setAuto(v => !v)} aria-pressed={auto} aria-label="Slow rotation"><Ico n="turn" /></button>
+            <button type="button" className="ui-btn" onClick={() => api.current.reset && api.current.reset()} aria-label="Reset the view"><Ico n="reset" /></button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ sections */
+function Hero({ onPick, onPresent, onOpening, opening }) {
+  return (
+    <section id="top" className="hero">
+      <div className="placard">
+        <h1>Three days in Basel</h1>
+        <p>The First Zionist Congress met in the concert hall of Basel’s Stadtcasino from 29 to 31 August 1897. About 200 delegates came to plan a future for Palestine. No one from Palestine’s Arab majority was in the room.</p>
+        <div className="row">
+          <button type="button" className="btn solid" onClick={onPresent}><Ico n="play" />Present</button>
+          <button type="button" className="btn" onClick={onOpening}><Ico n="gavel" />Recreate the opening</button>
+        </div>
+        <p className="src">Drag the model to turn it. Tap a label to open its exhibit card.</p>
+      </div>
+      <HallModel onPick={onPick} opening={opening} />
+    </section>
+  );
+}
+
+function Diary() {
+  const [a, setA] = useState(false), [b, setB] = useState(false);
+  const en = () => 'If I were to sum up the Basel Congress in one word, which I shall take care not to say in public, it would be this. At Basel I founded ' + (a ? 'the Jewish State.' : '… ') + ' If I said this out loud today, I would be answered by universal laughter. Perhaps in five years, and certainly in ' + (b ? 'fifty' : '…') + ', everyone will see it.';
+  const de = () => 'Fasse ich den Baseler Congress in ein Wort zusammen, das ich mich hüten werde öffentlich auszusprechen, so ist es dieses. In Basel habe ich ' + (a ? 'den Judenstaat' : '…') + ' gegründet. Wenn ich das heute laut sagte, würde mir ein universelles Gelächter antworten. Vielleicht in fünf Jahren, jedenfalls in ' + (b ? 'fünfzig' : '…') + ', wird es Jeder einsehen.';
+  return (
+    <section id="diary" className="sec">
+      <div className="wrap grid2 diary-grid">
+        <div>
+          <h2>A sentence Herzl kept to himself</h2>
+          <p className="lead">Days after the Congress closed, the man who organized it wrote this in his private diary. Two phrases are hidden. Guess them before you reveal them.</p>
+          <div className="row">
+            <Listen text={en} lang="en-GB" label="Listen in English" />
+            <Listen text={de} lang="de-DE" label="Hear the German original" />
+          </div>
+          <div className="ask"><b>Ask the class:</b> what did Herzl refuse to say in public?</div>
+        </div>
+        <figure className="diary">
+          <span className="diary-date">3. September 1897</span>
+          <p>If I were to sum up the Basel Congress in one word, which I shall take care not to say in public, it would be this: At Basel I founded <Blank shown={a} onShow={() => { Sound.reveal(); setA(true); }} text="the Jewish State" />.</p>
+          <p>If I said this out loud today, I would be answered by universal laughter. Perhaps in five years, and certainly in <Blank shown={b} onShow={() => { Sound.reveal(); setB(true); }} text="fifty" />, everyone will see it.</p>
+          <figcaption>Theodor Herzl, diary entry, 3 September 1897. Translated from the German for this presentation.</figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
+function Book() {
+  const [open, setOpen] = useState(false);
+  const toggle = () => setOpen(o => !o);
+  return (
+    <div className="book-wrap">
+      <div className="book-stage" onClick={toggle}>
+        <div className={'book' + (open ? ' open' : '')}>
+          <div className="book-block" aria-hidden={!open}>
+            <b className="bh">What the pamphlet proposed</b>
+            <ul>
+              <li>A <b>Society of Jews</b> to speak for the Jewish people and bargain with governments for land.</li>
+              <li>A <b>Jewish Company</b> to sell Jewish property in Europe and organize the settlement.</li>
+              <li>A choice of land: <b>Palestine or Argentina</b>.</li>
+            </ul>
+            <q>If His Majesty the Sultan were to give us Palestine, we could in return undertake to regulate the whole finances of Turkey.</q>
+          </div>
+          <div className="book-cover">
+            <div className="cover-f">
+              <span className="cf1 frak">Der Judenstaat.</span>
+              <span className="cf2">Versuch einer modernen Lösung der Judenfrage</span>
+              <span className="cf3">von Theodor Herzl</span>
+              <span className="cf4">Leipzig und Wien, 1896</span>
+            </div>
+            <div className="cover-b" />
+          </div>
+        </div>
+      </div>
+      <button type="button" className="btn small" onClick={toggle} aria-expanded={open}>{open ? 'Close the pamphlet' : 'Open the pamphlet'}</button>
+    </div>
+  );
+}
+
+function Land() {
+  const units = [];
+  POP.forEach(p => { const n = Math.round(p.n / 5000); for (let i = 0; i < n; i++) units.push({ c: p.c }); });
+  units.push({ c: 'var(--slate)', hollow: true }, { c: 'var(--slate)', hollow: true });
+  return (
+    <section id="land" className="sec alt">
+      <div className="wrap">
+        <h2>The land they were talking about</h2>
+        <p className="lead">In 1897 Palestine was Ottoman territory: the Sanjaq of Jerusalem, governed directly from Istanbul, plus the Sanjaqs of Nablus and Acre, which belonged to the Province of Beirut.</p>
+        <div className="grid2 land-grid">
+          <figure className="panel">
+            <figcaption className="fig-h"><b>Palestine’s people in the Ottoman count of 1878</b><span>462,465 people in all. Each figure stands for about 5,000.</span></figcaption>
+            <div className="units" role="img" aria-label="Unit chart: about 81 figures for Muslims, 9 for Christians, 3 for Jews, and 2 outlined figures for uncounted foreign Jews.">
+              {units.map((u, i) => <Person key={i} color={u.c} hollow={u.hollow} />)}
+            </div>
+            <ul className="legend">
+              {POP.map(p => <li key={p.k}><i style={{ background: p.c }} /><span>{p.k}</span><b>{p.n.toLocaleString('en')}</b><em>{(p.n / POP_TOTAL * 100).toFixed(1)}%</em></li>)}
+              <li className="wide"><i className="hollow" /><span>Not counted: about 10,000 Jews with foreign citizenship, several thousand Bedouin, and foreign Christians.</span></li>
+            </ul>
+            <p className="note">Jaffa and Nablus were the biggest and busiest cities. Most of Palestine’s Jews lived in Jerusalem, Hebron, Safad and Tiberias, in religious communities that had little to do with Zionism.</p>
+            <p className="src">Book, p. 50 (Alex Winder, Reading 1.6).</p>
+          </figure>
+          <div className="europe">
+            <h3>Meanwhile, in Europe</h3>
+            <p>Zionism took shape in Europe, above all in Eastern Europe. The book names three forces behind it: the age of colonial expansion, the rise of nationalism, and the persecution of European Jews. Its thinkers wanted territory for a Jewish state and settled on Palestine, though some would have taken land elsewhere (p. 50).</p>
+            <Book />
+            <blockquote className="pull">“We should there form a portion of a rampart of Europe against Asia, an outpost of civilization as opposed to barbarism.”<cite>Herzl, Der Judenstaat (1896), on what a Jewish state in Palestine would offer Europe.</cite></blockquote>
+          </div>
+        </div>
+        <ol className="strip">{CHIPS.map(c => <li key={c[0]}><b>{c[0]}</b><span>{c[1]}</span></li>)}</ol>
+      </div>
+    </section>
+  );
+}
+
+function PersonCard({ k, onPick }) {
+  const c = CARDS[k];
+  return (
+    <button type="button" className="pcard" onClick={() => onPick(k)}>
+      <Portrait {...c.portrait} size={44} />
+      <span><b>{c.title}</b><small>{c.dates.split(', ')[1] || c.dates}</small></span>
+    </button>
+  );
+}
+
+function Room({ onPick }) {
+  const left = [], right = [];
+  for (let i = 0; i < 200; i++) (i % 20 < 10 ? left : right).push(i < 69);
+  return (
+    <section id="room" className="sec">
+      <div className="wrap">
+        <h2>Who was in the room, and who wasn’t</h2>
+        <p className="lead">Every seat below is one participant. Palestine was the subject of the meeting; its people were not part of it.</p>
+        <div className="grid2 room-grid">
+          <figure className="panel">
+            <div className="stage-lbl">Stage</div>
+            <div className="seats" role="img" aria-label="200 seats: 69 delegates of Zionist societies and about 131 individual invitees">
+              <div className="block">{left.map((d, i) => <i key={i} className={d ? 'd' : ''} />)}</div>
+              <div className="block">{right.map((d, i) => <i key={i} className={d ? 'd' : ''} />)}</div>
+            </div>
+            <div className="missing"><i className="redseat" /><div><b>No seat</b> for Palestine’s Arab majority, well over 90% of the country’s people.</div></div>
+            <ul className="legend">
+              <li><i className="sw d" /><span>Delegates sent by Zionist societies</span><b>69</b><em /></li>
+              <li><i className="sw" /><span>Individual invitees</span><b>≈131</b><em /></li>
+            </ul>
+          </figure>
+          <div>
+            <div className="bigfacts">
+              <div><b>≈200</b><span>participants</span></div>
+              <div><b>17</b><span>countries</span></div>
+              <div><b>3</b><span>days</span></div>
+            </div>
+            <div className="labels">
+              <article className="label"><h3>Why Basel?</h3><p>It was planned for Munich. Munich’s Jewish community leaders objected, so Herzl moved it to neutral Switzerland.</p></article>
+              <article className="label"><h3>White tie required</h3><p>Herzl asked delegates to wear tailcoats and white ties to the opening, so the world would see a serious national assembly.</p></article>
+              <article className="label"><h3>The opening</h3><p>Herzl’s first words: “We want to lay the foundation stone of the house that will one day shelter the Jewish nation.”</p><Listen text={OPENING_DE} lang="de-DE" label="Hear it in German" /></article>
+              <article className="label"><h3>Who could vote</h3><p>The Congress was held in German. Women attended but could not vote until the Second Congress in 1898.</p></article>
+            </div>
+            <div className="people">{['herzl', 'nordau', 'lippe'].map(k => <PersonCard key={k} k={k} onPick={onPick} />)}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Program() {
+  const [open, setOpen] = useState([false, false, false, false]);
+  const flip = i => setOpen(o => o.map((v, j) => (j === i ? !v : v)));
+  return (
+    <section id="program" className="sec alt">
+      <div className="wrap">
+        <h2>What they decided: the Basel Program</h2>
+        <p className="lead">The Congress agreed on one aim and four ways to reach it. Click each way to see what it turned into.</p>
+        <div className="grid2 program-grid">
+          <div>
+            <figure className="doc">
+              <p className="doc-h frak">Basler Programm</p>
+              <p className="doc-sub">Adopted by the First Zionist Congress, Basel, August 1897</p>
+              <p className="goal">“The aim of Zionism is to create for the Jewish people a <mark>home</mark> in Palestine secured by public law.”</p>
+              <p className="doc-de" lang="de">{PROGRAM_DE}</p>
+            </figure>
+            <div className="why">
+              <h3>Why “home” and not “state”?</h3>
+              <p>The German says <span className="frak">Heimstätte</span>, a homestead. Max Nordau, who led the drafting, later explained it was a softer word for “state”, chosen so as not to alarm the Ottoman rulers of Palestine. In private, Herzl used the plain word.</p>
+              <div className="row">
+                <Listen text="Heimstätte" lang="de-DE" label="Say “Heimstätte”" />
+                <Listen text={PROGRAM_DE} lang="de-DE" label="Hear the aim in German" />
+              </div>
+            </div>
+          </div>
+          <div className="means-list">
+            {MEANS.map((m, i) => (
+              <button key={i} type="button" className={'means' + (open[i] ? ' on' : '')} onClick={() => flip(i)} aria-pressed={open[i]}>
+                <span className="n">{i + 1}</span>
+                <span className="tx">{open[i] ? m.p : '“' + m.t + '”'}</span>
+                <span className="flip">{open[i] ? 'What it meant in practice. Click for the 1897 wording.' : 'Click to see what it meant in practice'}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Arrow({ text }) {
+  return <div className="arrow"><svg viewBox="0 0 16 34" aria-hidden="true"><path d="M8 1v30M2.5 25l5.5 6.5 5.5-6.5" /></svg>{text}</div>;
+}
+
+function Organization({ onPick }) {
+  return (
+    <section id="organization" className="sec">
+      <div className="wrap">
+        <h2>The Zionist Organization: a state in waiting</h2>
+        <p className="lead">The Congress founded the Zionist Organization. The book describes it as the framework for all later Zionist diplomacy and operations (p. 50).</p>
+        <div className="grid2">
+          <div>
+            <div className="org">
+              <div className="tier"><b>Members</b><span>Anyone who accepted the Basel Program and paid the shekel, a small yearly fee.</span></div>
+              <Arrow text="elect delegates to" />
+              <div className="tier main"><b>The Zionist Congress</b><span>The movement’s parliament. It met every year until 1901, then every two years.</span></div>
+              <Arrow text="elects" />
+              <div className="tier"><b>President and Actions Committee</b><span>The executive, run by Herzl from Vienna.</span></div>
+            </div>
+            <aside className="insight">
+              <h3>Planned a year earlier</h3>
+              <p>Der Judenstaat called for a “Society of Jews” to handle politics and a “Jewish Company” to handle money and land. At Basel the first became the Zionist Organization; its bank and land fund soon followed.</p>
+            </aside>
+          </div>
+          <div>
+            <h3 className="sub">What it was built to do</h3>
+            <ul className="tools">
+              {TOOLS.map(t => (
+                <li key={t.k}>
+                  <div><span className="k">{t.k}</span><span className="y">{t.y}</span></div>
+                  <div><p>{t.t}</p>{t.who && <button type="button" className="btn small" onClick={() => onPick(t.who)}>Who was the Sultan?</button>}</div>
+                </li>
+              ))}
+            </ul>
+            <div className="results">
+              <div><b>≈30</b><span>Zionist colonies in Palestine by 1914</span></div>
+              <div><b>≈60,000</b><span>Jews in Palestine by 1914, more than half recent immigrants</span></div>
+            </div>
+            <p className="src">Book, p. 51. Within twenty years of Basel, the movement had won powerful Western backers for a Jewish state in Palestine, against the wishes of most of its people (p. 56).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Voice({ onPick }) {
+  return (
+    <section id="voice" className="sec band-red">
+      <Tatreez />
+      <div className="wrap grid2">
+        <div>
+          <h2>The voice that wasn’t in the room</h2>
+          <figure className="letter">
+            <div className="letter-h"><span>1 March 1899</span><span>To Theodor Herzl, through Zadoc Kahn, Chief Rabbi of France</span></div>
+            <p>Yusuf Diya al-Din Pasha al-Khalidi, a former mayor of Jerusalem, had studied in Malta, Istanbul and Vienna and understood why European Jews were turning to Zionism. He called the Jews “our cousins” and accepted their historical ties to the land.</p>
+            <p>But Palestine, he told Herzl, was already home to a people who would never accept being replaced.</p>
+            <blockquote>“{KHALIDI_EN}”<span lang="fr">« {KHALIDI_FR} »</span></blockquote>
+            <div className="row">
+              <Listen text={KHALIDI_EN} lang="en-GB" label="Listen" />
+              <Listen text={KHALIDI_FR} lang="fr-FR" label="Hear the French original" />
+              <button type="button" className="btn small" onClick={() => onPick('khalidi')}>Who was he?</button>
+            </div>
+            <figcaption>Book, Reading 1.1, p. 7 (Rashid Khalidi).</figcaption>
+          </figure>
+        </div>
+        <div className="voice-side">
+          <article>
+            <h3>Herzl’s answer, 19 March 1899</h3>
+            <p>Eighteen days later Herzl replied that Jewish immigration would make the local people richer, and asked who would think of sending them away. In the book’s words, he did not answer the argument (p. 7).</p>
+          </article>
+          <article>
+            <h3>His private diary, 12 June 1895</h3>
+            <blockquote>“We shall try to get the penniless population across the border unnoticed, by finding them work in the countries they pass through, while denying them any work in our own country.”</blockquote>
+            <p className="src">Written about the people living on land a future Jewish state would take. Translated from the German for this presentation.</p>
+          </article>
+          <article>
+            <h3>Palestinians answered too</h3>
+            <ul className="ticks">
+              <li><b>1891</b><span>Jerusalem’s notables petition the government in Istanbul to stop Jewish immigration and land sales.</span></li>
+              <li><b>1908–14</b><span>Palestine elects deputies to the Ottoman Parliament in 1908, 1912 and 1914, and some raise the alarm about Zionism there.</span></li>
+              <li><b>1911</b><span>The newspaper <i>Filastin</i> (<bdi className="ar" lang="ar" dir="rtl">فلسطين</bdi>) is founded in Jaffa.</span></li>
+              <li><b>By 1914</b><span>Disputes over land ownership and tenancy grow frequent.</span></li>
+            </ul>
+            <p className="src">Book, pp. 51–53.</p>
+          </article>
+        </div>
+      </div>
+      <Tatreez bottom />
+    </section>
+  );
+}
+
+function Confetti() {
+  const cols = ['#ffd27a', '#ff5d73', '#a8bd5b', '#f6f0e8', '#8fb5da'];
+  const bits = [];
+  for (let i = 0; i < 80; i++) bits.push({ left: Math.random() * 100, dx: (Math.random() - 0.5) * 260 + 'px', r: (Math.random() * 900 - 450) + 'deg', d: Math.random() * 0.8, c: cols[i % cols.length] });
+  return <div className="confetti" aria-hidden="true">{bits.map((b, i) => <i key={i} style={{ left: b.left + '%', background: b.c, animationDelay: b.d + 's', '--dx': b.dx, '--r': b.r }} />)}</div>;
+}
+
+function Challenge() {
+  const init = BOOT.quiz || {};
+  const [teams, setTeams] = useState(init.teams || ['Jaffa', 'Nablus']);
+  const [score, setScore] = useState(init.score || [0, 0]);
+  const [q, setQ] = useState(typeof init.q === 'number' ? init.q : -1);
+  const [picked, setPicked] = useState(null);
+  const [stolen, setStolen] = useState(false);
+  const [left, setLeft] = useState(QTIME);
+  const [party, setParty] = useState(0);
+  const [snd, setSnd] = useState(true);
+  const N = QUIZ.length, live = q >= 0 && q < N, cur = live ? QUIZ[q] : null, turn = q >= 0 ? q % 2 : 0;
+
+  useEffect(() => { SNAP.quiz = { teams: teams, score: score, q: q }; }, [teams, score, q]);
+  useEffect(() => {
+    if (!live || picked !== null) return;
+    setLeft(QTIME);
+    const id = setInterval(() => setLeft(s => Math.max(0, s - 1)), 1000);
+    return () => clearInterval(id);
+  }, [q, picked]);
+  useEffect(() => {
+    if (!live || picked !== null) return;
+    if (left > 0 && left <= 5) Sound.tick();
+    if (left === 0) { Sound.bad(); setPicked(-1); }
+  }, [left]);
+
+  const name = i => 'Team ' + (teams[i].trim() || (i ? 'B' : 'A'));
+  const pick = i => {
+    if (!live || picked !== null) return;
+    setPicked(i);
+    if (i === cur.a) { Sound.good(); setScore(s => s.map((v, j) => (j === turn ? v + 1 : v))); } else Sound.bad();
+  };
+  const steal = () => { if (stolen) return; setStolen(true); Sound.good(); setScore(s => s.map((v, j) => (j === 1 - turn ? v + 1 : v))); };
+  const next = () => {
+    setPicked(null); setStolen(false);
+    if (q + 1 >= N) { setQ(N); Sound.fanfare(); if (!RM) setParty(p => p + 1); } else setQ(q + 1);
+  };
+  const start = () => { Sound.unlock(); setScore([0, 0]); setPicked(null); setStolen(false); setQ(0); };
+  const again = () => { setQ(-1); setScore([0, 0]); setPicked(null); setStolen(false); };
+  const toggleSnd = () => { Sound.on = !snd; setSnd(!snd); };
+  const winner = score[0] === score[1] ? null : score[0] > score[1] ? 0 : 1;
+
+  const board = (
+    <div className="score">
+      {[0, 1].map(i => (
+        <div key={i} className={'team' + (live && turn === i && picked === null ? ' turn' : '')}>
+          <span>{name(i)}{live && turn === i && picked === null && <small>Your turn</small>}</span>
+          <b>{score[i]}</b>
+        </div>
+      ))}
+    </div>
+  );
+
+  return (
+    <section id="challenge" className="sec band-ink">
+      <div className="quiz">
+        <h2>The Basel Challenge</h2>
+        <p className="lead">Two teams named after Palestine’s two busiest cities in 1897. Teams take turns: answer out loud and the presenter clicks your choice. Get it wrong and the other team can steal the point.</p>
+        {q === -1 && (
+          <div>
+            {board}
+            <div className="teamset">
+              <div><label htmlFor="team-a">First team</label><input id="team-a" value={teams[0]} maxLength={18} onChange={e => setTeams([e.target.value, teams[1]])} /></div>
+              <div><label htmlFor="team-b">Second team</label><input id="team-b" value={teams[1]} maxLength={18} onChange={e => setTeams([teams[0], e.target.value])} /></div>
+            </div>
+            <div className="row">
+              <button type="button" className="btn solid" onClick={start}><Ico n="play" />Start the challenge</button>
+              <span>{N} questions, {QTIME} seconds each.</span>
+            </div>
+          </div>
+        )}
+        {live && (
+          <div>
+            {board}
+            <div className="qcard">
+              <div className="qmeta"><span>Question {q + 1} of {N}</span><span>{picked === null ? name(turn) + ' answers · ' + left + 's' : picked === cur.a ? 'Correct! +1 ' + name(turn) : picked === -1 ? 'Time’s up' : 'Not quite'}</span></div>
+              <div className={'timer' + (left <= 5 ? ' low' : '')}><i style={{ width: (picked === null ? left / QTIME * 100 : 0) + '%' }} /></div>
+              <p className="qtext">{cur.q}</p>
+              <div className="opts">
+                {cur.o.map((o, i) => {
+                  const cls = picked === null ? '' : i === cur.a ? ' right' : i === picked ? ' wrong' : '';
+                  return <button key={i} type="button" className={'opt' + cls} disabled={picked !== null} onClick={() => pick(i)}><span className="L">{'ABCD'[i]}</span>{o}</button>;
+                })}
+              </div>
+              {picked !== null && <p className="explain">{cur.e}</p>}
+              <div className="row">
+                <button type="button" className="btn small" onClick={toggleSnd} aria-pressed={!snd}><Ico n={snd ? 'sound' : 'mute'} />{snd ? 'Sound on' : 'Sound off'}</button>
+                {picked !== null && picked !== cur.a && !stolen && <button type="button" className="btn" onClick={steal}>{name(1 - turn)} steals it (+1)</button>}
+                {picked === null && <button type="button" className="btn" onClick={() => { setPicked(-1); Sound.bad(); }}>Skip</button>}
+                {picked !== null && <button type="button" className="btn solid" onClick={next}>{q + 1 >= N ? 'See the winner' : 'Next question'}<Ico n="next" /></button>}
+              </div>
+            </div>
+          </div>
+        )}
+        {q >= N && (
+          <div>
+            {board}
+            <p className="winner">{winner === null ? 'It’s a tie. Basel would call that a compromise.' : name(winner) + ' wins!'}</p>
+            <div className="row"><button type="button" className="btn solid" onClick={again}><Ico n="reset" />Play again</button></div>
+          </div>
+        )}
+        {party > 0 && <Confetti key={party} />}
+      </div>
+    </section>
+  );
+}
+
+function Fifty() {
+  const [shown, setShown] = useState(false);
+  const [year, setYear] = useState(1897);
+  const tRef = useRef(0);
+  useEffect(() => () => clearInterval(tRef.current), []);
+  const reveal = () => {
+    if (shown) return;
+    setShown(true);
+    Sound.reveal();
+    if (RM) { setYear(1947); return; }
+    let y = 1897;
+    tRef.current = setInterval(() => { y += 1; setYear(y); if (y >= 1947) { clearInterval(tRef.current); Sound.knock(0); } }, 45);
+  };
+  const done = shown && year >= 1947;
+  return (
+    <section id="fifty" className="sec">
+      <div className="wrap grid2 fifty">
+        <div>
+          <h2>Was he right?</h2>
+          <p className="diaryline">“Perhaps in five years, and certainly in <Blank shown={shown} onShow={reveal} text="fifty" />, everyone will see it.”</p>
+          <div className="counter" aria-live="polite"><span>{year}</span>{done && <em>1897 + 50</em>}</div>
+        </div>
+        <div>
+          {done ? (
+            <ol className="dated">
+              <li><b>29 November 1947</b><span>The UN General Assembly votes to partition Palestine, fifty years and three months after Basel.</span></li>
+              <li><b>14 May 1948</b><span>The State of Israel is declared.</span></li>
+              <li><b>1948</b><span>The Nakba: about 750,000 Palestinians are driven out or flee, and hundreds of villages are emptied.</span></li>
+            </ol>
+          ) : <p className="wait">Reveal the hidden word to see what happened fifty years later.</p>}
+          <div className="ask"><b>To discuss:</b> Herzl chose careful words in public and plain ones in private. Who was he being careful with, and who was never asked?</div>
+          <p className="thanks">Thank you. Any questions?</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Sources() {
+  return (
+    <footer id="sources" className="sec alt">
+      <div className="wrap grid2">
+        <div>
+          <h2>Sources</h2>
+          <p className="lead">Prepared for Unit 1, presentation topic 2: “The First Zionist Congress, Basel 1897” (book, p. 52).</p>
+        </div>
+        <ul className="srclist">
+          <li><b>Palestinian Studies Book, Unit 1:</b> Reading 1.1, “Let Palestine Be Left Alone” (Rashid Khalidi), p. 7; Reading 1.6, “Ottoman Rule in Palestine” (Alex Winder), pp. 47–51; presentation topics, pp. 52–53; Karl Sabbagh excerpt, p. 56.</li>
+          <li><b>The Basel Program,</b> August 1897, in its standard English translation.</li>
+          <li><b>Theodor Herzl, Der Judenstaat</b> (Leipzig and Vienna, 1896), in the English translation of 1896.</li>
+          <li><b>Theodor Herzl’s diaries,</b> entries of 12 June 1895 and 3 September 1897, translated from the German for this presentation.</li>
+          <li><b>Yusuf Diya al-Khalidi to Zadoc Kahn,</b> 1 March 1899, and Herzl’s reply of 19 March 1899, as discussed in Reading 1.1.</li>
+          <li>The hall model and the portraits are artistic reconstructions, not historical images. Quotes are read aloud by your browser’s built-in voice.</li>
+        </ul>
+      </div>
+    </footer>
+  );
+}
+
+/* ------------------------------------------------------------------ shell */
+function Modal({ item, onClose, onOpen }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!item) return;
+    const prev = document.activeElement;
+    if (ref.current) ref.current.focus();
+    const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
+    window.addEventListener('keydown', onKey, true);
+    return () => { window.removeEventListener('keydown', onKey, true); if (prev && prev.focus) prev.focus(); };
+  }, [item]);
+  if (!item) return null;
+  return (
+    <div className="modal-back" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabIndex={-1} ref={ref}>
+        <button type="button" className="modal-x" onClick={onClose} aria-label="Close"><Ico n="close" /></button>
+        <div className="modal-top">
+          {item.portrait && <Portrait {...item.portrait} size={84} />}
+          <div>
+            <p className="modal-k">{item.kicker}</p>
+            <h3 id="modal-title">{item.title}</h3>
+            {item.dates && <p className="dates">{item.dates}</p>}
+          </div>
+        </div>
+        {item.body.map((p, i) => <p key={i}>{p}</p>)}
+        {item.quote && <blockquote>“{item.quote.t}”<cite>{item.quote.c}</cite></blockquote>}
+        {item.links && <div className="row">{item.links.map(k => <button key={k} type="button" className="btn small" onClick={() => onOpen(k)}>{CARDS[k].title}</button>)}</div>}
+        {item.src && <p className="src">{item.src}</p>}
+      </div>
+    </div>
+  );
+}
+
+function fmt(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+
+function App() {
+  const [presenting, setPresenting] = useState(false);
+  const [cur, setCur] = useState(0);
+  const [notes, setNotes] = useState(false);
+  const [modalKey, setModalKey] = useState(null);
+  const [timer, setTimer] = useState({ on: false, t: 0 });
+  const [opening, setOpening] = useState(0);
+  const [toast, setToast] = useState('');
+  const toastT = useRef(0);
+  const st = useRef({});
+  st.current = { presenting: presenting, cur: cur, modal: modalKey };
+
+  const flash = msg => { setToast(msg); clearTimeout(toastT.current); toastT.current = setTimeout(() => setToast(''), 4200); };
+  const go = i => {
+    const j = Math.max(0, Math.min(SECTIONS.length - 1, i));
+    const el = document.getElementById(SECTIONS[j].id);
+    if (el) el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  };
+  const toggleTimer = () => setTimer(t => ({ on: !t.on, t: t.t }));
+  const fullscreen = () => {
+    const msg = 'Full screen is blocked here. Use your browser’s full-screen key (F11) instead.';
+    try {
+      if (document.fullscreenElement) { document.exitFullscreen(); return; }
+      const el = document.documentElement;
+      if (!el.requestFullscreen) { flash(msg); return; }
+      const p = el.requestFullscreen();
+      if (p && p.catch) p.catch(() => flash(msg));
+    } catch (e) { flash(msg); }
+  };
+  const startPresenting = () => {
+    setPresenting(true);
+    setTimer(t => (t.on || t.t > 0 ? t : { on: true, t: 0 }));
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    flash('Presenter mode: arrow keys move between rooms, N shows notes, T pauses the timer, Esc exits.');
+  };
+  const fns = useRef({});
+  fns.current = { go: go, toggleTimer: toggleTimer, fullscreen: fullscreen };
+
+  useEffect(() => { document.documentElement.classList.toggle('presenting', presenting); }, [presenting]);
+  useEffect(() => {
+    if (!timer.on) return;
+    const id = setInterval(() => setTimer(t => ({ on: t.on, t: t.t + 1 })), 1000);
+    return () => clearInterval(id);
+  }, [timer.on]);
+  useEffect(() => {
+    const els = SECTIONS.map(s => document.getElementById(s.id)).filter(Boolean);
+    const io = new IntersectionObserver(ents => {
+      ents.forEach(en => { if (en.isIntersecting) { const i = SECTIONS.findIndex(s => s.id === en.target.id); if (i >= 0) setCur(i); } });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    els.forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    const onKey = e => {
+      const s = st.current;
+      if (s.modal || !s.presenting || e.altKey || e.ctrlKey || e.metaKey) return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      const k = e.key;
+      if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && tag !== 'BUTTON')) { e.preventDefault(); fns.current.go(s.cur + 1); }
+      else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); fns.current.go(s.cur - 1); }
+      else if (k === 'n' || k === 'N') setNotes(v => !v);
+      else if (k === 't' || k === 'T') fns.current.toggleTimer();
+      else if (k === 'f' || k === 'F') fns.current.fullscreen();
+      else if (k === 'Escape') setPresenting(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const sec = SECTIONS[cur];
+  const tcls = timer.t >= 600 ? ' over' : timer.t >= 480 ? ' warn' : '';
+  return (
+    <>
+      {!presenting && (
+        <header className="top">
+          <div className="top-in">
+            <a className="brand" href="#top" onClick={e => { e.preventDefault(); go(0); }}>Basel 1897</a>
+            <nav aria-label="Rooms of the exhibit">
+              {SECTIONS.slice(1, 9).map((s, i) => <a key={s.id} href={'#' + s.id} className={cur === i + 1 ? 'on' : ''} onClick={e => { e.preventDefault(); go(i + 1); }}>{s.name}</a>)}
+            </nav>
+            <button type="button" className="btn solid small" onClick={startPresenting}><Ico n="play" />Present</button>
+          </div>
+        </header>
+      )}
+      <main>
+        <Boundary><Hero onPick={setModalKey} onPresent={startPresenting} opening={opening} onOpening={() => { Sound.gavel(); Sound.applause(1.0, 4.2); setOpening(o => o + 1); }} /></Boundary>
+        <Boundary><Diary /></Boundary>
+        <Boundary><Land /></Boundary>
+        <Boundary><Room onPick={setModalKey} /></Boundary>
+        <Boundary><Program /></Boundary>
+        <Boundary><Organization onPick={setModalKey} /></Boundary>
+        <Boundary><Voice onPick={setModalKey} /></Boundary>
+        <Boundary><Challenge /></Boundary>
+        <Boundary><Fifty /></Boundary>
+        <Sources />
+      </main>
+      {presenting && notes && (
+        <aside className="notes" aria-label="Speaker notes">
+          <div className="notes-h"><b>{sec.name}</b><span>Aim for {sec.time}</span></div>
+          <p>{NOTES[sec.id]}</p>
+        </aside>
+      )}
+      {presenting && (
+        <div className="pbar" role="toolbar" aria-label="Presenter controls">
+          <button type="button" className="pb" onClick={() => go(cur - 1)} disabled={cur === 0} aria-label="Previous room"><Ico n="prev" /></button>
+          <span className="pb-name"><b>{cur + 1}</b>/{SECTIONS.length} <span className="hide-sm">{sec.name}</span></span>
+          <button type="button" className="pb" onClick={() => go(cur + 1)} disabled={cur === SECTIONS.length - 1} aria-label="Next room"><Ico n="next" /></button>
+          <span className="sep" />
+          <button type="button" className={'pb' + tcls} onClick={toggleTimer} aria-label={timer.on ? 'Pause the timer' : 'Start the timer'}><Ico n={timer.on ? 'pause' : 'play'} />{fmt(timer.t)}<span className="of">/10:00</span></button>
+          <button type="button" className="pb" onClick={() => setTimer({ on: false, t: 0 })} aria-label="Reset the timer"><Ico n="reset" /></button>
+          <button type="button" className={'pb' + (notes ? ' on' : '')} onClick={() => setNotes(v => !v)} aria-pressed={notes} aria-label="Speaker notes"><Ico n="notes" /><span className="hide-sm">Notes</span></button>
+          <button type="button" className="pb" onClick={fullscreen} aria-label="Full screen"><Ico n="expand" /></button>
+          <button type="button" className="pb" onClick={() => setPresenting(false)} aria-label="Exit presenter mode"><Ico n="close" /></button>
+        </div>
+      )}
+      <Modal item={modalKey ? CARDS[modalKey] : null} onClose={() => setModalKey(null)} onOpen={setModalKey} />
+      {toast && <div className="toast" role="status">{toast}</div>}
+    </>
+  );
+}
+
+function start(data) {
+  BOOT = data || {};
+  clearTimeout(window.__bootT);
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+}
+try { if (HOT && HOT.snapshot) HOT.snapshot(() => SNAP); } catch (e) {}
+if (HOT && HOT.ready) HOT.ready(start); else start((HOT && HOT.data) || {});
+})();
+</script>
+</body>
+</html>
